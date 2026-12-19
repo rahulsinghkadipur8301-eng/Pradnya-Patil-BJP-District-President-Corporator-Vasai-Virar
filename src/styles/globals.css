@@ -1,0 +1,506 @@
+:root {
+  /* Luxury Indian Editorial Palette Tokens */
+  --royal-ivory: #FCF9F2;
+  --champagne-cream: #F5EBDC;
+  --imperial-navy: #0B1F35;
+  --midnight-blue: #071525;
+  --antique-gold: #B58A45;
+  --antique-gold-text: #856125;
+  --burnt-saffron: #C95013;
+  --burnt-saffron-hover: #A8410E;
+  --deep-charcoal: #263443;
+  --slate-grey: #526174;
+  --porcelain-white: #FFFFFF;
+
+  /* Semantic aliases */
+  --color-ivory: var(--royal-ivory);
+  --color-champagne: var(--champagne-cream);
+  --color-white: var(--porcelain-white);
+  --color-midnight: var(--midnight-blue);
+  --color-navy: var(--imperial-navy);
+  --color-saffron: var(--burnt-saffron);
+  --color-gold: var(--antique-gold);
+  --color-green: #174C3C;
+  --color-charcoal: var(--deep-charcoal);
+  --color-beige: #EDE2D1;
+
+  --app-height: 100dvh;
+  --header-height: 58px;
+  --bottom-nav-height: 74px;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--royal-ivory);
+  color: var(--deep-charcoal);
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--royal-ivory);
+  color: var(--deep-charcoal);
+  overflow-x: clip;
+  font-family: 'Mukta', 'Noto Sans Devanagari', 'Manrope', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light editorial surface */
+.paper-texture {
+  background-color: var(--royal-ivory);
+}
+
+/* Fullscreen section helper */
+.fullscreen-section {
+  width: 100%;
+  box-sizing: border-box;
+  scroll-margin-top: 68px;
+  position: relative;
+}
+
+/* ==================================================
+   HERO SLIDE CINEMATIC BACKGROUND (VISIBLE & SOFTLY FADED)
+   ================================================== */
+#hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --hero-bg-opacity: 0.50;
+  background: linear-gradient(148deg, #FCF9F2 18%, #F8F0E2 68%, #EFE2CC 100%);
+}
+
+/* Parallax outer wrapper kept separate from CSS sliding columns */
+.hero-bg-parallax {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+#back,
+.hero-photo-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  overflow: hidden;
+  opacity: var(--hero-bg-opacity);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.94) 18%,
+    rgba(0, 0, 0, 0.84) 36%,
+    rgba(0, 0, 0, 0.70) 56%,
+    rgba(0, 0, 0, 0.48) 74%,
+    rgba(0, 0, 0, 0.24) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.94) 18%,
+    rgba(0, 0, 0, 0.84) 36%,
+    rgba(0, 0, 0, 0.70) 56%,
+    rgba(0, 0, 0, 0.48) 74%,
+    rgba(0, 0, 0, 0.24) 88%,
+    transparent 100%
+  );
+  animation: heroBgReveal 650ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes heroBgReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--hero-bg-opacity);
+  }
+}
+
+#back canvas {
+  height: 200%;
+  flex: none;
+  will-change: transform;
+  animation: slideY linear infinite;
+  pointer-events: none;
+}
+
+#back.idle canvas {
+  animation-play-state: paused;
+}
+
+@keyframes slideY {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* Balanced ivory radial glow behind typography so photo wall remains clearly visible */
+#hero::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 58% at 18% 44%, rgba(252, 249, 242, 0.72), rgba(252, 249, 242, 0.28) 62%, transparent 94%),
+    radial-gradient(ellipse 34% 48% at 76% 64%, rgba(245, 235, 220, 0.38), transparent 82%),
+    linear-gradient(0deg, #F5EBDC 0%, rgba(252, 249, 242, 0.32) 12%, transparent 26%);
+}
+
+.hero-text-halo {
+  text-shadow:
+    0 2px 18px rgba(252, 249, 242, 0.92),
+    0 0 36px rgba(252, 249, 242, 0.75);
+}
+
+/* Subtle warm ambient light sweep (0.20s - 0.90s entry) */
+#hero::after {
+  display: block;
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  inset: -10%;
+  background: linear-gradient(
+    117deg,
+    transparent 34%,
+    rgba(255, 247, 217, 0.26) 46%,
+    rgba(255, 254, 249, 0.42) 49%,
+    rgba(245, 235, 220, 0.22) 53%,
+    transparent 62%
+  );
+  animation:
+    heroLightIn 700ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    daylight 16s ease-in-out 900ms infinite alternate;
+}
+
+@keyframes heroLightIn {
+  from { opacity: 0; }
+  to { opacity: 0.7; }
+}
+
+@keyframes daylight {
+  from {
+    transform: translate3d(-28%, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(30%, 0, 0);
+    opacity: 0.35;
+  }
+}
+
+#hero:has(.idle)::after {
+  animation-play-state: paused;
+}
+
+/* ==================================================
+   MAIN WHITE SAREE PORTRAIT — PROGRESSIVE FADE MASK
+   ================================================== */
+#portrait,
+.hero-portrait {
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: scaleX(-1);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 60%,
+    rgba(0, 0, 0, 0.75) 68%,
+    rgba(0, 0, 0, 0.65) 76%,
+    rgba(0, 0, 0, 0.55) 84%,
+    rgba(0, 0, 0, 0.45) 92%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    rgba(0, 0, 0, 0.85) 60%,
+    rgba(0, 0, 0, 0.75) 68%,
+    rgba(0, 0, 0, 0.65) 76%,
+    rgba(0, 0, 0, 0.55) 84%,
+    rgba(0, 0, 0, 0.45) 92%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  filter: drop-shadow(8px 6px 14px rgba(11, 31, 53, 0.08));
+  animation: portraitFadeIn 700ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes portraitFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Soft ivory edge seam veil directly beneath portrait */
+.hero-portrait-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  pointer-events: none;
+  z-index: 12;
+  background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.55) 65%, #F5EBDC 100%);
+}
+
+/* ==================================================
+   HERO OPENING SEQUENCE (NON-BLOCKING ~1.65s)
+   ================================================== */
+.hero-seq-first {
+  animation: heroTitleIn 700ms 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-seq-last {
+  animation: heroTitleIn 700ms 550ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-seq-mr {
+  animation: heroTextIn 600ms 750ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-seq-role {
+  animation: heroTextIn 600ms 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-seq-cta {
+  animation: heroTextIn 550ms 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes heroTitleIn {
+  from {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes heroTextIn {
+  from {
+    transform: translate3d(0, 10px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+#hero strong.hero-role-accent {
+  position: relative;
+  display: inline-block;
+}
+
+#hero strong.hero-role-accent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--antique-gold), var(--burnt-saffron));
+  transform-origin: left;
+  animation: underline 750ms 950ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 850px) {
+  #hero {
+    --hero-bg-opacity: 0.72;
+  }
+  .mobile-hero-section {
+    min-height: calc(100dvh - 60px);
+    padding-top: 8px;
+    padding-bottom: max(82px, calc(74px + env(safe-area-inset-bottom, 0px)));
+  }
+  #back,
+  .hero-photo-background {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 68%,
+      rgba(0, 0, 0, 0.85) 82%,
+      rgba(0, 0, 0, 0.48) 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 68%,
+      rgba(0, 0, 0, 0.85) 82%,
+      rgba(0, 0, 0, 0.48) 93%,
+      transparent 100%
+    );
+  }
+  .mobile-hero-name {
+    font-size: clamp(34px, 10.2vw, 44px);
+    line-height: 0.91;
+    letter-spacing: -0.015em;
+  }
+  .hero-text-halo {
+    text-shadow:
+      0 1px 10px rgba(252, 249, 242, 0.96),
+      0 0 26px rgba(252, 249, 242, 0.92),
+      0 0 42px rgba(252, 249, 242, 0.72);
+  }
+  #portrait.mobile-hero-portrait,
+  .mobile-hero-portrait {
+    height: clamp(325px, calc(100dvh - 364px), 530px);
+    max-height: calc(100dvh - 344px);
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom center;
+    transform: translateX(2.2%) scaleX(-1);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 86%,
+      rgba(0, 0, 0, 0.82) 94%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 86%,
+      rgba(0, 0, 0, 0.82) 94%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  }
+  #hero::before {
+    background:
+      radial-gradient(ellipse 88% 34% at 28% 12%, rgba(252, 249, 242, 0.56), rgba(252, 249, 242, 0.14) 68%, transparent 100%),
+      linear-gradient(
+        180deg,
+        rgba(252, 249, 242, 0.24) 0%,
+        rgba(252, 249, 242, 0.06) 44%,
+        rgba(245, 235, 220, 0.05) 78%,
+        rgba(245, 235, 220, 0.46) 94%,
+        #F5EBDC 100%
+      );
+  }
+  #portrait,
+  .hero-portrait {
+    filter: none;
+  }
+  .hero-portrait-seam {
+    height: 6%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.65) 100%);
+  }
+}
+
+@media (max-height: 700px) and (max-width: 850px) {
+  .mobile-hero-section {
+    padding-top: 6px;
+    padding-bottom: max(76px, calc(70px + env(safe-area-inset-bottom, 0px)));
+  }
+  .mobile-hero-name {
+    font-size: clamp(30px, 8.8vw, 36px);
+    line-height: 0.90;
+  }
+  .mobile-hero-portrait {
+    height: clamp(290px, calc(100dvh - 344px), 340px);
+    max-height: calc(100dvh - 332px);
+    max-width: none;
+  }
+  #party {
+    font-size: 11px;
+  }
+}
+
+@media (min-height: 880px) and (max-width: 850px) {
+  .mobile-hero-portrait {
+    height: clamp(490px, calc(100dvh - 380px), 560px);
+    max-height: calc(100dvh - 355px);
+  }
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--burnt-saffron);
+  outline-offset: 3px;
+}
+
+/* Safe area helpers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  #hero::after {
+    animation: none;
+    display: none;
+  }
+  #back,
+  .hero-photo-background {
+    animation: none !important;
+    opacity: 0.46;
+  }
+  #back canvas,
+  #portrait,
+  .hero-portrait,
+  .hero-seq-first,
+  .hero-seq-last,
+  .hero-seq-mr,
+  .hero-seq-role,
+  .hero-seq-cta,
+  #hero strong.hero-role-accent::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #portrait,
+  .hero-portrait {
+    transform: scaleX(-1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 850px) {
+  #back,
+  .hero-photo-background {
+    opacity: 0.72;
+  }
+  #portrait.mobile-hero-portrait,
+  .mobile-hero-portrait {
+    transform: translateX(2.2%) scaleX(-1) !important;
+  }
+}

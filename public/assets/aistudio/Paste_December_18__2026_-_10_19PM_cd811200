@@ -1,0 +1,1349 @@
+Act as an award-winning creative director, senior UI/UX designer,
+Three.js developer, cinematic motion designer and senior React
+frontend engineer.
+
+Build a complete, premium, production-quality, multilingual,
+interactive 3D personal website dedicated to Pradnya Patil,
+Vasai–Virar, Maharashtra.
+
+The website must combine the information architecture of established
+political leadership websites, Apple-inspired cinematic scrolling,
+premium editorial photography and Maharashtra's architectural heritage.
+
+The experience should feel sophisticated, personal, elegant,
+modern, professional and visually immersive.
+
+Use the actual photographs provided in the project.
+
+Do not generate replacement faces, artificial portraits, fictional
+events or fabricated photographs.
+
+==================================================
+1. TECHNOLOGY STACK
+==================================================
+
+Use:
+
+- React 18+
+- TypeScript
+- Vite
+- Tailwind CSS
+- Three.js
+- React Three Fiber
+- React Three Drei
+- GSAP
+- GSAP ScrollTrigger
+- Lenis smooth scrolling
+- Motion/React
+- Lucide React
+- i18next
+- React Router
+- React Helmet Async
+
+Create reusable components and maintain clean architecture.
+
+Support:
+- Desktop
+- MacBook
+- Tablet
+- Android
+- iPhone
+- Touchscreen devices
+- Reduced motion preferences
+
+==================================================
+2. DESIGN SYSTEM
+==================================================
+
+PRIMARY COLOUR PALETTE
+
+Warm Ivory: #FAF7F0
+Pure White: #FFFFFF
+Deep Navy: #10243B
+Premium Saffron: #F47B20
+Antique Gold: #B89455
+Forest Green: #174C3C
+Charcoal: #242424
+Soft Beige: #EFE8DC
+
+Colour distribution:
+
+65% Ivory and white
+20% Deep navy
+10% Saffron
+5% Gold and green
+
+Avoid excessive orange backgrounds.
+
+TYPOGRAPHY
+
+English headings:
+Playfair Display, Cormorant Garamond
+
+English body:
+Manrope, Inter
+
+Marathi headings:
+Noto Serif Devanagari
+
+Marathi body:
+Mukta
+
+Hindi:
+Noto Sans Devanagari
+
+Use oversized editorial typography, generous whitespace,
+thin golden dividers, subtle shadows and refined micro-interactions.
+
+Avoid generic website templates, excessive glassmorphism,
+unnecessary cards, neon effects and cartoon illustrations.
+
+==================================================
+3. IMAGE ASSET MANAGEMENT
+==================================================
+
+Create the directory:
+
+/public/images/pradnya/
+
+Use all original filenames exactly as provided.
+
+Create a central image configuration file:
+
+/src/data/images.ts
+
+Register the photographs using the following identifiers.
+
+const images = {
+  campaignVehicle:
+  "/images/pradnya/611622369_18341590537234450_5287416859331304890_n.webp",
+
+  marketplace:
+  "/images/pradnya/614891005_18341788432234450_5680478893223032546_n.webp",
+
+  voting:
+  "/images/pradnya/614940358_4426452927587276_4319382658808775212_n.webp",
+
+  roadshow:
+  "/images/pradnya/615223220_18341801770234450_6046590755960480951_n.webp",
+
+  communityWomen:
+  "/images/pradnya/618889911_4437999469765955_1607304345872687878_n.webp",
+
+  leadershipSpeech:
+  "/images/pradnya/648918038_4484753638423871_648470933926053444_n.webp",
+
+  documentSubmission:
+  "/images/pradnya/648921633_4485408245025077_870372877551185032_n.webp",
+
+  heroPortrait:
+  "/images/pradnya/649197107_4485205585045343_5707573235625393514_n.webp",
+
+  traditionalPortrait:
+  "/images/pradnya/649832431_4484814298417805_8542528552905061970_n.webp",
+
+  culturalPortrait:
+  "/images/pradnya/650859651_4488894134676488_7043050773886363350_n.webp",
+
+  leadershipMeeting:
+  "/images/pradnya/660069742_4508263392739562_3252995181757706917_n.webp",
+
+  audienceSpeech:
+  "/images/pradnya/668648418_4516065455292689_3079828965364731556_n.webp",
+
+  stageSpeech:
+  "/images/pradnya/721602001_4577795435786357_4217407500033438029_n.webp",
+
+  smilingPortrait:
+  "/images/pradnya/732116435_1318533420348175_3806267125487044949_n.png",
+
+  administrativeWork:
+  "/images/pradnya/769182850_1038875699125756_8489728144656171883_n.png",
+
+  lampLighting:
+  "/images/pradnya/794144780_2266291017439226_8950362885613386806_n.png",
+
+  youthEvent:
+  "/images/pradnya/794460012_1372772354520531_7755982121004758595_n.png",
+
+  youthAward:
+  "/images/pradnya/797417844_1393698052182091_1875130739299095660_n.png",
+
+  ceremonialEvent:
+  "/images/pradnya/799171588_28351224074541046_4013541277849049911_n.png",
+
+  ganeshFestival:
+  "/images/pradnya/821507431_4690921737807059_8056750126593540825_n.webp"
+};
+
+Use these identifiers throughout the entire application.
+
+Do not substitute one photograph for another.
+
+==================================================
+4. CINEMATIC WEBSITE INTRODUCTION
+==================================================
+
+Create a premium 1.5-second introductory sequence on the
+first visit only.
+
+Scene 1:
+Warm ivory background with subtle paper texture.
+
+Scene 2:
+A fine antique-gold architectural outline inspired by
+Vasai Fort gradually draws itself across the screen.
+
+Scene 3:
+Display the Marathi name:
+
+प्रज्ञा पाटील
+
+Scene 4:
+Reveal the English name:
+
+PRADNYA PATIL
+
+Scene 5:
+Transition seamlessly into the homepage hero.
+
+Use SVG stroke animations, GSAP timelines and elegant opacity
+transitions.
+
+Provide a skip option.
+
+Do not block navigation or delay access to content.
+
+==================================================
+5. PREMIUM FLOATING NAVIGATION
+==================================================
+
+Create a sophisticated transparent navigation bar that
+becomes a solid ivory navigation bar on scrolling.
+
+LEFT SIDE:
+
+Pradnya Patil
+प्रज्ञा पाटील
+
+CENTER:
+
+Home
+About
+Journey
+Public Engagements
+Events
+Gallery
+Contact
+
+RIGHT SIDE:
+
+Language selector
+Contact Office button
+
+Language options:
+
+मराठी
+English
+हिन्दी
+
+Add a thin saffron scroll progress indicator.
+
+Use a subtle animated underline on navigation hover.
+
+Mobile navigation must have an elegant expandable menu
+with large accessible touch targets.
+
+==================================================
+6. HERO SECTION — PRIMARY 3D EXPERIENCE
+==================================================
+
+COMPONENT:
+HeroSection.tsx
+
+PRIMARY IMAGE:
+
+649197107_4485205585045343_5707573235625393514_n.webp
+
+IMAGE IDENTIFIER:
+images.heroPortrait
+
+DESCRIPTION:
+Professional white saree portrait with folded arms.
+
+This is the most important photograph on the entire website.
+
+Use this photograph exclusively for the main hero.
+
+DESKTOP LAYOUT:
+
+Full viewport height.
+Minimum height 760px.
+
+Left 48%:
+Typography and navigation buttons.
+
+Right 52%:
+Large professional portrait.
+
+Preserve her complete head, shoulders, folded arms and
+natural facial features.
+
+Use the original neutral background with a seamless ivory
+gradient transition into the website background.
+
+If a professionally background-removed version is available,
+use it as a transparent foreground layer.
+
+Never use inaccurate automatic masking.
+
+MAIN CONTENT:
+
+Small uppercase label:
+
+VASAI–VIRAR • MAHARASHTRA
+
+Main heading:
+
+Pradnya
+Patil
+
+Marathi heading:
+
+प्रज्ञा पाटील
+
+Designation:
+Load her verified current designation from the content file.
+
+Buttons:
+
+Explore My Journey
+Contact Office
+
+Add a small animated scroll indicator at the bottom.
+
+3D BACKGROUND ENVIRONMENT:
+
+Develop a real Three.js environment containing:
+
+- Stylised architectural geometry inspired by Vasai Fort
+- Distant Maharashtra coastal landscape
+- Subtle palm tree silhouettes
+- Warm sunrise lighting
+- Soft atmospheric fog
+- A translucent flowing saffron fabric ribbon
+- Fine golden architectural linework
+- Very subtle floating dust particles
+- Realistic soft shadows
+- Ambient and directional lighting
+
+Keep the architecture understated and visually secondary
+to the portrait.
+
+Build the fort using actual 3D geometry, arches,
+stone walls and architectural details.
+
+Use custom vertex shaders for the fabric movement.
+
+The saffron ribbon should flow gently behind the portrait
+without crossing her face or body.
+
+CAMERA MOVEMENT:
+
+Initial camera position: [0, 1.5, 8]
+
+On scroll:
+Move the camera slowly towards [0, 1.8, 6.5].
+
+Apply subtle mouse-responsive movement to the 3D environment.
+
+Maximum camera movement should remain restrained.
+
+The photograph must remain static and anatomically unchanged.
+
+Maintain independent layers:
+
+Layer 1: Ivory background
+Layer 2: Distant landscape
+Layer 3: 3D architectural scene
+Layer 4: Flowing fabric
+Layer 5: Original portrait
+Layer 6: Typography
+Layer 7: Navigation
+
+MOBILE:
+
+Display her name prominently.
+Place the portrait directly beneath the name.
+Keep the complete face visible.
+Use a lightweight background.
+Maintain both primary buttons within easy reach.
+
+==================================================
+7. ABOUT SECTION — EDITORIAL BIOGRAPHY
+==================================================
+
+COMPONENT:
+AboutSection.tsx
+
+PRIMARY IMAGE:
+
+769182850_1038875699125756_8489728144656171883_n.png
+
+IMAGE IDENTIFIER:
+images.administrativeWork
+
+DESCRIPTION:
+Pradnya Patil writing in a notebook at a desk.
+
+SECTION TITLE:
+
+Beyond the Public Stage
+
+Marathi:
+
+सार्वजनिक जीवनापलीकडे
+
+DESIGN:
+
+Left side:
+Large editorial photograph occupying 52% width.
+
+Right side:
+Professional biography occupying 48% width.
+
+Use the original landscape composition.
+
+Preserve her face, writing hand, notebook and desk.
+
+IMAGE TREATMENT:
+
+- Warm natural colour correction
+- Thin antique-gold border
+- Slightly offset background frame
+- Soft directional shadow
+- Subtle paper texture
+- Smooth rectangular clip-path reveal
+
+INTERACTION:
+
+As the user scrolls, reveal the photograph from bottom to top.
+
+Animate the section heading line by line.
+
+Introduce a fine golden line connecting the biography
+to the next section.
+
+CONTENT STRUCTURE:
+
+- Personal introduction
+- Educational background
+- Professional background
+- Public responsibilities
+- Organisational experience
+- Personal interests
+
+Only display verified information.
+
+Provide a Read Full Biography button.
+
+Do not invent education, qualifications, career dates,
+family details or achievements.
+
+==================================================
+8. LEADERSHIP SECTION
+==================================================
+
+COMPONENT:
+LeadershipSection.tsx
+
+PRIMARY IMAGE:
+
+648918038_4484753638423871_648470933926053444_n.webp
+
+IMAGE IDENTIFIER:
+images.leadershipSpeech
+
+DESCRIPTION:
+Speaking with a microphone in a green saree during a meeting.
+
+SECTION TITLE:
+
+Leadership & Responsibilities
+
+Marathi:
+
+नेतृत्व आणि जबाबदाऱ्या
+
+DESIGN:
+
+Deep navy background.
+
+Large white editorial heading.
+
+Place the photograph on the right side using a landscape
+aspect ratio of 3:2.
+
+Place verified responsibilities and relevant information
+on the left.
+
+Add subtle gold architectural lines in the background.
+
+Retain the microphone, documents and surrounding meeting
+environment.
+
+Create a 3D architectural arch behind the photograph using
+Three.js geometry and subtle bronze materials.
+
+The arch should gradually become visible as this section
+enters the viewport.
+
+Add a button:
+
+Explore Public Engagements
+
+==================================================
+9. FULL-SCREEN CINEMATIC AUDIENCE SECTION
+==================================================
+
+COMPONENT:
+CinematicAudience.tsx
+
+PRIMARY IMAGE:
+
+668648418_4516065455292689_3079828965364731556_n.webp
+
+IMAGE IDENTIFIER:
+images.audienceSpeech
+
+DESCRIPTION:
+Rear-view photograph of Pradnya Patil addressing a large
+audience inside a hall.
+
+This should be one of the most visually memorable sections.
+
+LAYOUT:
+
+Full viewport width.
+Height 90vh on desktop.
+Height 65vh on mobile.
+
+Use the photograph as a full-width editorial background.
+
+Apply a navy gradient overlay between 25% and 40%.
+
+Maintain the central speaker and surrounding audience.
+
+SECTION TITLE:
+
+Public Addresses
+
+Marathi:
+
+जाहीर संबोधन
+
+Add a small button:
+
+View Speeches & Events
+
+SCROLL EXPERIENCE:
+
+Reveal the photograph from a framed layout into a
+full-width layout.
+
+Animate the surrounding frame and typography.
+
+Use a subtle foreground gradient transition.
+
+Keep the actual photograph undistorted.
+
+Do not create artificial crowd movement.
+
+==================================================
+10. COMMUNITY INTERACTIONS SECTION
+==================================================
+
+COMPONENT:
+CommunitySection.tsx
+
+PRIMARY IMAGE:
+
+618889911_4437999469765955_1607304345872687878_n.webp
+
+IMAGE IDENTIFIER:
+images.communityWomen
+
+DESCRIPTION:
+Smiling and interacting with a group of women while
+holding a microphone.
+
+SECONDARY IMAGE:
+
+614891005_18341788432234450_5680478893223032546_n.webp
+
+IMAGE IDENTIFIER:
+images.marketplace
+
+DESCRIPTION:
+Speaking to people in a local marketplace.
+
+SECTION TITLE:
+
+Community Interactions
+
+Marathi:
+
+नागरिकांशी संवाद
+
+LAYOUT:
+
+Create an asymmetric editorial composition.
+
+Left:
+Large landscape photograph of the gathering.
+
+Right:
+Vertical marketplace photograph.
+
+Place a short verified event description beneath each.
+
+Use generous whitespace and ivory backgrounds.
+
+IMAGE ONE:
+
+Aspect ratio 4:3.
+Preserve the surrounding women and speaker.
+Correct excessive orange lighting conservatively.
+
+IMAGE TWO:
+
+Aspect ratio 4:5.
+Object position: 50% 65%.
+Reduce excessive sky and maintain marketplace context.
+
+INTERACTION:
+
+Reveal the two image containers at different scroll positions.
+
+Add a subtle depth effect to the surrounding frames.
+
+Each image should open a full-screen accessible lightbox
+with its verified caption.
+
+==================================================
+11. INTERACTIVE POLITICAL JOURNEY
+==================================================
+
+COMPONENT:
+JourneyTimeline.tsx
+
+Create a premium scroll-controlled chronological timeline.
+
+Use an architectural golden line that moves vertically
+through the section.
+
+Each verified milestone contains:
+
+- Year
+- Date
+- Position or responsibility
+- Event title
+- Location
+- Description
+- Associated photograph
+
+Use the following photographs.
+
+IMAGE A — CAMPAIGN VEHICLE
+
+611622369_18341590537234450_5287416859331304890_n.webp
+
+Identifier:
+images.campaignVehicle
+
+Use for a verified campaign event entry.
+
+IMAGE B — ROADSHOW
+
+615223220_18341801770234450_6046590755960480951_n.webp
+
+Identifier:
+images.roadshow
+
+Use in the roadshow archive.
+
+Crop the identifiable child from the image before public display.
+
+IMAGE C — STAGE SPEECH
+
+721602001_4577795435786357_4217407500033438029_n.webp
+
+Identifier:
+images.stageSpeech
+
+Use for a verified organisational event or public address.
+
+IMAGE D — VOTING
+
+614940358_4426452927587276_4319382658808775212_n.webp
+
+Identifier:
+images.voting
+
+Reserve for a verified election archive.
+
+Do not publish this photograph until visible identification
+cards and personal details have been properly obscured.
+
+TIMELINE DESIGN:
+
+Desktop:
+Alternating left and right milestones.
+
+Mobile:
+Single-column timeline with progress indicators.
+
+Use GSAP ScrollTrigger to reveal each milestone.
+
+Do not assign fictional dates or fabricate a political journey.
+
+If dates are unavailable, use a categorized event archive
+instead of inventing chronological information.
+
+==================================================
+12. MEETINGS & PUBLIC ENGAGEMENTS
+==================================================
+
+COMPONENT:
+MeetingsSection.tsx
+
+PRIMARY IMAGE:
+
+660069742_4508263392739562_3252995181757706917_n.webp
+
+Identifier:
+images.leadershipMeeting
+
+DESCRIPTION:
+Presenting a bouquet during a formal meeting.
+
+SECONDARY IMAGE:
+
+648921633_4485408245025077_870372877551185032_n.webp
+
+Identifier:
+images.documentSubmission
+
+DESCRIPTION:
+Group photograph during a document presentation.
+
+SECTION TITLE:
+
+Meetings & Public Engagements
+
+Marathi:
+
+भेटी आणि सार्वजनिक कार्यक्रम
+
+DESIGN:
+
+Premium editorial news layout.
+
+Main photograph:
+65% width.
+
+Secondary photograph:
+35% width.
+
+Under each photograph display:
+
+- Verified date
+- Verified location
+- Event title
+- Short event description
+- Read More button
+
+Use restrained hover transitions and subtle shadows.
+
+Allow each article to open on a dedicated detail page.
+
+Do not describe meetings as endorsements or successful
+project approvals without supporting information.
+
+==================================================
+13. CULTURE AND TRADITIONS
+==================================================
+
+COMPONENT:
+CultureSection.tsx
+
+PRIMARY IMAGE:
+
+650859651_4488894134676488_7043050773886363350_n.webp
+
+Identifier:
+images.culturalPortrait
+
+DESCRIPTION:
+Portrait holding a deity idol.
+
+Use this photograph as a vertical editorial portrait,
+subject to personal approval.
+
+SUPPORTING IMAGES:
+
+794144780_2266291017439226_8950362885613386806_n.png
+
+Identifier:
+images.lampLighting
+
+Description:
+Lighting a ceremonial lamp.
+
+799171588_28351224074541046_4013541277849049911_n.png
+
+Identifier:
+images.ceremonialEvent
+
+Description:
+Group ceremonial lamp-lighting event.
+
+821507431_4690921737807059_8056750126593540825_n.webp
+
+Identifier:
+images.ganeshFestival
+
+Description:
+Ganesh festival visit.
+
+SECTION TITLE:
+
+Culture & Traditions
+
+Marathi:
+
+संस्कृती आणि परंपरा
+
+DESIGN:
+
+Warm cream background.
+Antique gold typography.
+Fine Maharashtrian architectural patterns.
+Subtle traditional textile-inspired borders.
+
+Create a decorative 3D carved architectural frame inspired
+by traditional Maharashtrian architecture.
+
+Use soft ambient lighting.
+
+Place the portrait on the left and three supporting
+photographs in a refined grid on the right.
+
+Keep cultural imagery respectful and authentic.
+
+==================================================
+14. YOUTH AND COMMUNITY EVENTS
+==================================================
+
+COMPONENT:
+EventsSection.tsx
+
+PRIMARY IMAGE:
+
+794460012_1372772354520531_7755982121004758595_n.png
+
+Identifier:
+images.youthEvent
+
+DESCRIPTION:
+Presenting an award during a community event.
+
+SECONDARY IMAGE:
+
+797417844_1393698052182091_1875130739299095660_n.png
+
+Identifier:
+images.youthAward
+
+DESCRIPTION:
+Additional award presentation photograph.
+
+Use the first image as the main event thumbnail.
+
+Use the second within the event gallery to avoid displaying
+similar photographs consecutively.
+
+Verify permissions before publishing identifiable minors.
+
+SECTION TITLE:
+
+Events & Activities
+
+Marathi:
+
+कार्यक्रम आणि उपक्रम
+
+Create event categories:
+
+- Community Events
+- Public Meetings
+- Cultural Celebrations
+- Organisational Events
+- Public Addresses
+
+Only show categories containing approved content.
+
+Create event detail pages with photographs, captions,
+dates and locations.
+
+==================================================
+15. INTERACTIVE PHOTO GALLERY
+==================================================
+
+COMPONENT:
+PhotoGallery.tsx
+
+Use approved photographs from the central image configuration.
+
+Create a responsive masonry-style gallery.
+
+Desktop:
+4 columns.
+
+Tablet:
+3 columns.
+
+Mobile:
+2 columns.
+
+Additional portrait:
+
+649832431_4484814298417805_8542528552905061970_n.webp
+
+Identifier:
+images.traditionalPortrait
+
+Description:
+Pink and purple saree portrait.
+
+Use as a secondary profile photograph or gallery thumbnail.
+
+Do not enlarge beyond its original 593 × 599 resolution.
+
+GALLERY FEATURES:
+
+- Category filters
+- Full-screen lightbox
+- Keyboard navigation
+- Swipe gestures
+- Previous and next buttons
+- Image descriptions
+- Verified event dates
+- Image counter
+- Accessible close button
+- Lazy loading
+- Smooth transitions
+
+Avoid repeating the same photograph multiple times on
+the homepage.
+
+==================================================
+16. CONTACT AND OFFICE SECTION
+==================================================
+
+COMPONENT:
+ContactSection.tsx
+
+PRIMARY IMAGE:
+
+732116435_1318533420348175_3806267125487044949_n.png
+
+Identifier:
+images.smilingPortrait
+
+DESCRIPTION:
+Smiling portrait wearing a green saree.
+
+Use this photograph in a small professional portrait frame
+beside contact information.
+
+SECTION TITLE:
+
+Connect With Pradnya Patil
+
+Marathi:
+
+संपर्क साधा
+
+DESIGN:
+
+Two-column premium layout.
+
+Left:
+
+- Portrait
+- Name
+- Verified designation
+- Official office address
+- Public office telephone
+- Official email address
+- Office timings
+- Google Maps direction button
+
+Right:
+
+Accessible contact form:
+
+- Full name
+- Contact number or email
+- Locality
+- Subject
+- Message
+- Privacy consent
+- Submit button
+
+Do not expose private contact information.
+
+Do not simulate successful form submission.
+
+Connect the form to a real backend when configured.
+
+Until then, provide an honest unavailable state.
+
+==================================================
+17. INTERACTIVE 3D VASAI–VIRAR MAP
+==================================================
+
+COMPONENT:
+RegionalMap.tsx
+
+Create an interactive regional map for office locations
+and verified public events.
+
+Include geographic references to:
+
+- Vasai
+- Virar
+- Nalasopara
+- Naigaon
+
+Use accurate geographical data.
+
+Use subtle extruded geometry, soft shadows and
+saffron location markers.
+
+Enable users to:
+
+- Zoom
+- Pan
+- Select a location
+- Explore associated verified events
+- Open Google Maps directions
+
+Do not invent project locations, event coordinates,
+office addresses or municipal boundaries.
+
+Provide an accessible list alternative.
+
+==================================================
+18. PREMIUM FOOTER
+==================================================
+
+Create a deep navy footer with subtle golden details.
+
+Add a custom architectural silhouette inspired by:
+
+- Vasai Fort
+- Arabian Sea coastline
+- Coastal palm trees
+- Regional landscape
+
+Include:
+
+Pradnya Patil
+प्रज्ञा पाटील
+
+Quick Links
+
+About
+Journey
+Events
+Gallery
+Contact
+Privacy Policy
+Terms of Use
+
+Social Media:
+
+Instagram
+Facebook
+YouTube
+X
+
+Only use verified social media links.
+
+Add a smooth Back to Top button.
+
+Display the current copyright year dynamically.
+
+==================================================
+19. MULTILINGUAL EXPERIENCE
+==================================================
+
+Support three complete languages:
+
+English
+Marathi
+Hindi
+
+Provide dedicated translation files:
+
+/src/locales/en.json
+/src/locales/mr.json
+/src/locales/hi.json
+
+Translate:
+
+- Navigation
+- Buttons
+- Biography
+- Headings
+- Event descriptions
+- Forms
+- Error messages
+- Footer
+- Metadata
+- Accessibility labels
+
+Maintain the selected language across page refreshes.
+
+Use natural, professional translations.
+
+==================================================
+20. MOBILE EXPERIENCE
+==================================================
+
+The mobile version must feel like a refined native application.
+
+Include:
+
+- Compact top navigation
+- Language selector
+- Sticky bottom navigation
+- Touch-friendly gallery
+- Accessible mobile menu
+- Smooth scrolling
+- Optimised image compositions
+- Safe-area support
+
+Bottom navigation:
+
+Home
+About
+Journey
+Gallery
+Contact
+
+Use lightweight 3D effects.
+
+Disable heavy WebGL effects on low-performance devices.
+
+Replace complex 3D scenes with elegant static architectural
+backgrounds where necessary.
+
+Prevent horizontal overflow.
+
+Test at:
+
+320px
+375px
+390px
+430px
+768px
+1024px
+1440px
+1920px
+
+==================================================
+21. ANIMATION SYSTEM
+==================================================
+
+Create a consistent motion design system.
+
+Typography reveal:
+800ms
+
+Section reveal:
+900ms
+
+Navigation transition:
+300ms
+
+Button interaction:
+200ms
+
+Gallery transition:
+400ms
+
+3D camera transition:
+1.5 to 2 seconds
+
+Use smooth easing curves.
+
+Use architectural geometry, lighting, fabric shaders,
+camera movement and transitions for visual depth.
+
+Keep all original human photographs static.
+
+Respect prefers-reduced-motion.
+
+Avoid excessive scroll hijacking.
+
+==================================================
+22. PERFORMANCE AND SEO
+==================================================
+
+Implement:
+
+- Responsive image sizes
+- WebP and AVIF derivatives
+- Lazy loading
+- Hero image preload
+- Route-based code splitting
+- Dynamic Three.js imports
+- Optimised 3D geometry
+- Compressed textures
+- Adaptive device pixel ratio
+- WebGL fallback
+- Suspense loading states
+- Accessible semantic HTML
+- Sitemap
+- Robots.txt
+- Canonical URLs
+- Open Graph metadata
+- Social sharing previews
+- Structured data using verified details
+
+Performance targets:
+
+Lighthouse Performance: 90+
+Accessibility: 95+
+Best Practices: 95+
+SEO: 95+
+LCP: Below 2.5 seconds
+CLS: Below 0.1
+
+Measure these targets after implementation.
+
+Preserve original image files.
+
+Create optimised derivatives without overwriting originals.
+
+==================================================
+23. PROJECT STRUCTURE
+==================================================
+
+src/
+  components/
+    Navbar.tsx
+    MobileNavigation.tsx
+    Preloader.tsx
+    HeroSection.tsx
+    AboutSection.tsx
+    LeadershipSection.tsx
+    CinematicAudience.tsx
+    CommunitySection.tsx
+    JourneyTimeline.tsx
+    MeetingsSection.tsx
+    CultureSection.tsx
+    EventsSection.tsx
+    PhotoGallery.tsx
+    RegionalMap.tsx
+    ContactSection.tsx
+    Footer.tsx
+
+  three/
+    HeroScene.tsx
+    VasaiFort.tsx
+    SaffronFabric.tsx
+    CoastalLandscape.tsx
+    AtmosphericLighting.tsx
+    ArchitecturalArch.tsx
+    RegionalMapScene.tsx
+    SceneController.tsx
+
+  data/
+    images.ts
+    biography.ts
+    events.ts
+    timeline.ts
+    contact.ts
+
+  locales/
+    en.json
+    mr.json
+    hi.json
+
+  pages/
+    Home.tsx
+    About.tsx
+    Journey.tsx
+    Events.tsx
+    EventDetails.tsx
+    Gallery.tsx
+    Contact.tsx
+
+  hooks/
+    useScrollAnimation.ts
+    useDevicePerformance.ts
+    useReducedMotion.ts
+
+  styles/
+    globals.css
+    typography.css
+    animations.css
+
+public/
+  images/
+    pradnya/
+  models/
+  textures/
+
+==================================================
+24. FINAL IMPLEMENTATION RULES
+==================================================
+
+Build the complete functional website.
+
+Do not provide only a design explanation.
+
+Do not use unrelated stock photographs.
+
+Do not change the supplied image filenames.
+
+Do not generate artificial photographs of Pradnya Patil.
+
+Do not invent political positions, testimonials,
+awards, public statistics, quotations or achievements.
+
+Do not display fake animated counters.
+
+Do not invent meeting outcomes.
+
+Do not leave broken navigation or non-functional buttons.
+
+Ensure every approved photograph appears in its assigned
+section.
+
+Create a central editable content file for future updates.
+
+Keep the demonstration clearly identified as an unofficial
+concept until formally approved.
+
+Check for missing images, broken imports, TypeScript errors,
+mobile layout problems and WebGL failures.
+
+Run the production build and resolve all errors.
+
+The final experience should be elegant, memorable,
+cinematic, fast, accessible and professionally crafted.

@@ -1,0 +1,161 @@
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes routeFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes saffronPulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.shimmer-sweep {
+  animation: shimmerSweep 1.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.route-enter {
+  animation: routeFadeIn 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (max-width: 767px) {
+  .route-enter {
+    animation-duration: 200ms;
+  }
+}
+
+.map-pulse-ring {
+  animation: saffronPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Centralized GPU reveal utilities — fallback visible so content is never permanently stuck hidden */
+.reveal-section {
+  opacity: 1;
+  transform: none;
+  transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cv-section [data-reveal-heading] {
+  opacity: 1;
+  transform: none;
+}
+
+.cv-section [data-reveal-line] {
+  transform-origin: left center;
+}
+
+/* Keep section heights deterministic for accurate ScrollTrigger positions */
+.cv-section {
+  overflow-x: clip;
+}
+
+.reveal-image {
+  overflow: hidden;
+}
+
+/* Micro-interaction arrow slide (180-250ms) */
+.btn-arrow-slide:hover svg,
+.btn-arrow-slide:focus-visible svg {
+  transform: translate3d(3px, 0, 0);
+}
+.btn-arrow-slide svg {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary/Secondary tactile button lifts (max 2-3px) */
+.btn-editorial-primary {
+  background-color: var(--imperial-navy);
+  color: var(--porcelain-white);
+  box-shadow: 0 10px 24px rgba(11, 31, 53, 0.14);
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-editorial-primary:hover {
+  background-color: var(--burnt-saffron);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 14px 28px rgba(11, 31, 53, 0.18);
+}
+.btn-editorial-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-editorial-secondary {
+  background-color: var(--royal-ivory);
+  color: var(--imperial-navy);
+  border: 1px solid rgba(181, 138, 69, 0.45);
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-editorial-secondary:hover {
+  border-color: var(--burnt-saffron);
+  color: var(--burnt-saffron);
+  transform: translate3d(0, -2px, 0);
+}
+.btn-editorial-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Zero-WebGL 3D-perspective social preview frame */
+.social-phone-stage {
+  perspective: 1100px;
+}
+.social-phone-card {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Mobile drawer collapse without extra JS animation library */
+.mobile-drawer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease-out;
+}
+.mobile-drawer-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.mobile-drawer-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-enter,
+  .map-pulse-ring,
+  .shimmer-sweep {
+    animation: none !important;
+  }
+  .btn-editorial-primary:hover,
+  .btn-editorial-secondary:hover {
+    transform: none !important;
+  }
+  .social-phone-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}

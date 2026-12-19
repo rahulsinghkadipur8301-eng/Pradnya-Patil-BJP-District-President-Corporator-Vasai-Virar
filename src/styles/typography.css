@@ -1,0 +1,144 @@
+/* Complete Luxury Multilingual Typography System */
+.font-display-en {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+}
+
+.font-display-mr {
+  font-family: 'Noto Serif Devanagari', 'Mukta', serif;
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+.font-body-en {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+.font-body-mr {
+  font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.font-body-hi {
+  font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+/* Language-aware body styling */
+html[lang="en"] body {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  line-height: 1.68;
+}
+
+html[lang="mr"] body {
+  font-family: 'Mukta', 'Noto Sans Devanagari', 'Manrope', sans-serif;
+  line-height: 1.8;
+}
+
+html[lang="hi"] body {
+  font-family: 'Noto Sans Devanagari', 'Mukta', 'Manrope', sans-serif;
+  line-height: 1.8;
+}
+
+/* Fluid editorial scale — Bold sculpted luxury serif on Mobile & Desktop */
+.type-hero-name {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(42px, 12.2vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .type-hero-name {
+    font-size: clamp(58px, 8.2vw, 96px);
+    line-height: 0.98;
+  }
+}
+
+@media (min-width: 1024px) {
+  .type-hero-name {
+    font-size: clamp(76px, 7.6vw, 132px);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+  }
+}
+
+.type-section-heading {
+  font-family: 'Playfair Display', 'Noto Serif Devanagari', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(28px, 6.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .type-section-heading {
+    font-size: clamp(42px, 4.5vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Devanagari headings: generous line height, zero negative tracking, unclipped matras */
+html[lang="mr"] .type-section-heading,
+html[lang="hi"] .type-section-heading {
+  font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+  line-height: 1.44;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-top: 0.08em;
+  padding-bottom: 0.06em;
+}
+
+html[lang="mr"] h3,
+html[lang="hi"] h3,
+html[lang="mr"] h2,
+html[lang="hi"] h2 {
+  font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.type-subheading {
+  font-size: clamp(21px, 2.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+html[lang="mr"] .type-subheading,
+html[lang="hi"] .type-subheading {
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+.type-body {
+  font-size: clamp(16px, 1.1vw, 18.5px);
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+html[lang="mr"] .type-body,
+html[lang="hi"] .type-body {
+  line-height: 1.82;
+}
+
+.type-label {
+  font-size: clamp(12.5px, 0.8vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Never apply uppercase or wide English tracking to Devanagari labels */
+html[lang="mr"] .type-label,
+html[lang="hi"] .type-label {
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-size: clamp(13px, 0.85vw, 14.5px);
+}

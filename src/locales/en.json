@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "journey": "Journey",
+    "activities": "Activities",
+    "events": "Events",
+    "gallery": "Gallery",
+    "updates": "Updates",
+    "contact": "Contact",
+    "office": "Office",
+    "contactOffice": "Contact Office",
+    "menu": "Menu",
+    "close": "Close",
+    "settings": "Visual Settings"
+  },
+  "conceptBanner": "Unofficial Digital Concept · Verification Pending",
+  "hero": {
+    "eyebrow": "VASAI–VIRAR • MAHARASHTRA",
+    "firstName": "PRADNYA",
+    "lastName": "PATIL",
+    "marathiName": "प्रज्ञा पाटील",
+    "draftNote": "Draft Designation · Pending Formal Verification",
+    "primaryCta": "Explore My Journey",
+    "secondaryCta": "Connect With Me",
+    "contactOfficeCta": "Contact Office",
+    "scrollIndicator": "Scroll to explore",
+    "skipIntro": "Skip Intro"
+  },
+  "sections": {
+    "hero": { "num": "01", "label": "Portrait", "title": "Pradnya Patil" },
+    "about": { "num": "02", "category": "Introduction", "title": "Beyond the Public Stage", "subtitle": "सार्वजनिक जीवनापलीकडे", "cta": "Read Full Biography" },
+    "leadership": { "num": "03", "category": "Governance", "title": "Leadership & Responsibilities", "subtitle": "नेतृत्व आणि जबाबदाऱ्या", "cta": "Explore Public Engagements" },
+    "audience": { "num": "04", "category": "Public Addresses", "title": "Public Addresses", "subtitle": "जाहीर संबोधन", "description": "Addressing citizens, community elders, and local delegates across Vasai–Virar assembly and ward halls.", "cta": "View Speeches & Events" },
+    "community": { "num": "05", "category": "Grassroots", "title": "Meeting Local Residents", "subtitle": "Meeting Local Residents", "womenCaption": "Direct dialogue with women's neighbourhood groups and residents.", "marketCaption": "Listening to shopkeepers, vendors, and commuters in local Vasai–Virar marketplaces." },
+    "journey": { "num": "06", "category": "Public Service", "title": "A Journey Through Public Life", "subtitle": "A Journey Through Public Life", "cta": "View Full Journey" },
+    "meetings": { "num": "07", "category": "Administration", "title": "Administrative Meetings and Civic Issues", "subtitle": "Administrative Meetings", "readMore": "Read More" },
+    "culture": { "num": "08", "category": "Heritage", "title": "Culture, Tradition and Participation", "subtitle": "Culture & Traditions", "description": "Honouring Maharashtra's devotional heritage, ceremonial lamp lighting, and community Ganeshotsav traditions across Vasai–Virar." },
+    "events": { "num": "09", "category": "Participation", "title": "Women and Community Programmes", "subtitle": "Events & Activities", "viewAll": "All Events & Details" },
+    "gallery": { "num": "10", "category": "Visual Archive", "title": "Interactive Photo Gallery", "subtitle": "छायाचित्र संग्रह", "masonryMode": "Masonry Grid", "exhibitionMode": "3D Exhibition", "openLightbox": "Open full view" },
+    "social": {
+      "num": "11",
+      "category": "Digital Channels",
+      "title": "Stay Connected",
+      "subtitle": "सोशल मीडियावर संपर्कात रहा",
+      "description": "Explore the latest updates, photographs and public engagements through official social media channels.",
+      "instagramBtn": "View Instagram",
+      "facebookBtn": "View Facebook",
+      "previewLabel": "Illustrative Gallery Preview · Not a Live Feed",
+      "switchInstagram": "Instagram Preview",
+      "switchFacebook": "Facebook Preview"
+    },
+    "contact": { "num": "12", "category": "Public Desk", "title": "Your Questions and Suggestions", "subtitle": "Contact" }
+  },
+  "categories": {
+    "all": "All",
+    "community": "Community Events",
+    "meetings": "Public Meetings",
+    "culture": "Cultural Celebrations",
+    "organisational": "Organisational Events",
+    "addresses": "Public Addresses"
+  },
+  "contact": {
+    "directionsBtn": "Open Google Maps",
+    "regionalMapTitle": "Vasai–Virar Regional Overview",
+    "regionalMapSubtitle": "Select a locality to inspect verified geographic coordinates and regional context.",
+    "listView": "Accessible List",
+    "map3dView": "3D Regional Map",
+    "form": {
+      "heading": "Send an Office Message",
+      "fullName": "Full Name",
+      "contactInfo": "Phone Number or Email",
+      "locality": "Locality (Vasai / Virar / Nalasopara / Naigaon)",
+      "subject": "Subject",
+      "message": "Your Message",
+      "consent": "I consent to my inquiry being reviewed when the official office desk is connected.",
+      "submit": "Submit Inquiry",
+      "unavailableBanner": "Online submission is currently unavailable: this unofficial concept site is not yet connected to an official office backend server.",
+      "validation": {
+        "nameRequired": "Please enter your full name.",
+        "contactRequired": "Please provide a valid phone number or email address.",
+        "localityRequired": "Please select or enter your locality.",
+        "subjectRequired": "Please enter a subject.",
+        "messageRequired": "Please write a brief message (at least 10 characters).",
+        "consentRequired": "Please confirm privacy consent before proceeding."
+      }
+    }
+  },
+  "pwa": {
+    "installTitle": "Pradnya Patil",
+    "installBody": "Install the app for quick access to the latest updates, events, photographs and office information.",
+    "installBtn": "Install App",
+    "laterBtn": "Maybe Later",
+    "installedBadge": "Installed App",
+    "iosTitle": "Install on iPhone & iPad",
+    "iosStep1": "Tap the Share icon in the Safari toolbar.",
+    "iosStep2": "Scroll down and tap 'Add to Home Screen'.",
+    "offlineTitle": "Offline Mode",
+    "offlineMessage": "You are currently offline. Cached pages and photographs remain readable; form submissions require an active connection.",
+    "lastRefreshed": "Last refreshed",
+    "retryConnection": "Retry Connection",
+    "updateAvailable": "A new version is available.",
+    "updateNow": "Update Now",
+    "updateLater": "Later"
+  },
+  "settings": {
+    "title": "Settings & Experience",
+    "qualityLabel": "3D Graphics Quality",
+    "auto": "Auto",
+    "ultra": "Ultra",
+    "high": "High",
+    "tablet": "Tablet",
+    "mobile": "Mobile",
+    "lite": "Lite (No 3D)",
+    "animationsLabel": "Smooth Motion & Transitions",
+    "animationsDesc": "Toggle animated transitions across sections and screens.",
+    "languageLabel": "Language",
+    "installSection": "Application Installation",
+    "appInfoTitle": "Application Information",
+    "appInfoBody": "Unified cross-platform PWA concept (Desktop, Tablet & Mobile App Shell) built for Pradnya Patil, Vasai–Virar."
+  },
+  "mobileApp": {
+    "quickActions": "Quick Actions",
+    "latestUpdates": "Latest Updates",
+    "featuredActivities": "Featured Activities",
+    "photoGallery": "Photo Gallery",
+    "viewAll": "View All",
+    "searchPlaceholder": "Search updates, locations or topics...",
+    "noResults": "No matching updates found.",
+    "expandDetails": "Read details",
+    "collapseDetails": "Hide details",
+    "pinchHint": "Double-tap or pinch to zoom · Swipe to browse"
+  },
+  "officeLocation": {
+    "title": "Office Location",
+    "subtitle": "Exact pinned coordinates in Vasai–Virar, Maharashtra",
+    "googleMaps": "Google Maps",
+    "directions": "Get Directions",
+    "copy": "Copy Location",
+    "copied": "Copied!",
+    "share": "Share Location",
+    "showMap": "Load Interactive Map",
+    "hideMap": "Hide Map",
+    "coordinates": "Coordinates",
+    "previewNote": "For faster scrolling, the interactive map loads on demand when requested.",
+    "interactHint": "Tap to interact with map",
+    "lockScroll": "Resume page scrolling"
+  },
+  "homeCompact": {
+    "aboutBody": "Rooted in Vasai–Virar, Maharashtra, Pradnya Patil's public work centres on direct citizen dialogue, disciplined administrative follow-through, and ward-level organisational coordination. Through women's outreach, local meetings, and cultural celebrations, she stays closely connected with residents across the region.",
+    "aboutMobile": "Serving Vasai–Virar through direct citizen engagement, disciplined administrative follow-through, and ward-level organisational work.",
+    "readMore": "Read More",
+    "viewAllActivities": "View All Activities",
+    "viewFullGallery": "View Full Gallery",
+    "featuredTitle": "Featured Activities",
+    "galleryTitle": "Photo Gallery",
+    "contactTitle": "Contact & Office"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "socialTitle": "Official Social Profiles",
+    "socialNote": "Only verified Instagram and Facebook links are active. YouTube and X will be linked only if official handles are published.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "backToTop": "Back to Top",
+    "copyright": "Pradnya Patil · Unofficial Digital Concept. Photographs preserved unaltered."
+  },
+  "lightbox": {
+    "previous": "Previous photograph",
+    "next": "Next photograph",
+    "close": "Close viewer"
+  }
+}

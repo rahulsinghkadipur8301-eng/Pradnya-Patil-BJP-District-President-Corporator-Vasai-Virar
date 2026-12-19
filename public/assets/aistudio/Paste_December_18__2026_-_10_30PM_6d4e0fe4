@@ -1,0 +1,1335 @@
+Act as a world-class creative developer, cinematic motion designer,
+Three.js specialist, senior React engineer, mobile application
+designer and Progressive Web Application architect.
+
+Upgrade the existing Pradnya Patil website into a premium,
+fully immersive, scroll-driven 3D digital experience with an
+installable Progressive Web Application (PWA).
+
+Preserve all existing photographs, verified content, language
+translations, routes, functionality and image assignments.
+
+Do not rebuild the website as a generic template.
+
+The entire website should feel like a continuous cinematic
+experience where every scroll reveals a new chapter.
+
+==================================================
+01. OVERALL CREATIVE DIRECTION
+==================================================
+
+Take design inspiration from:
+
+- Apple product storytelling websites
+- Premium Awwwards-winning WebGL experiences
+- Cinematic documentary introductions
+- Luxury editorial magazine layouts
+- Maharashtra's historical architecture
+- Modern iOS application interfaces
+
+Combine these influences into an original visual identity.
+
+The website must feel:
+
+- Premium
+- Minimal
+- Elegant
+- Professional
+- Cinematic
+- Immersive
+- Responsive
+- Extremely smooth
+- Visually consistent
+
+Keep the interface simple even when the underlying animation
+system is technically advanced.
+
+Avoid clutter, excessive floating cards, unnecessary gradients,
+oversized logos, excessive orange, generic illustrations,
+artificial lens flares and distracting animations.
+
+Every animation must have a purpose.
+
+==================================================
+02. TECHNOLOGY AND ANIMATION ENGINE
+==================================================
+
+Use the existing React + TypeScript + Vite architecture.
+
+Integrate:
+
+- Three.js
+- React Three Fiber
+- React Three Drei
+- GSAP
+- GSAP ScrollTrigger
+- Motion/React
+- Lenis smooth scrolling
+- Custom GLSL shaders
+- React Three Postprocessing
+- Zustand
+- Lucide React
+- vite-plugin-pwa
+- Workbox
+
+Use a single persistent WebGL canvas for the main cinematic
+experience wherever practical.
+
+Avoid creating separate heavy WebGL canvases for every section.
+
+Create a central animation controller responsible for:
+
+- Scroll progress
+- Camera positioning
+- Scene transitions
+- Lighting transitions
+- Material transitions
+- Atmospheric effects
+- 3D object visibility
+- Animation timelines
+- Device performance
+- Reduced motion preferences
+
+Synchronise GSAP, Lenis and Three.js through a coordinated
+animation loop.
+
+Prevent duplicate animation loops and memory leaks.
+
+==================================================
+03. PREMIUM VISUAL SYSTEM
+==================================================
+
+PRIMARY COLOURS
+
+Ivory White: #FAF7F0
+Champagne White: #F5F0E7
+Midnight Navy: #0B192B
+Deep Navy: #10243B
+Premium Saffron: #F47B20
+Antique Gold: #B89455
+Forest Green: #174C3C
+Charcoal: #242424
+
+COLOUR DISTRIBUTION
+
+65% Ivory and white
+20% Navy
+10% Saffron
+5% Gold and green
+
+TYPOGRAPHY
+
+English:
+Playfair Display
+Manrope
+
+Marathi:
+Noto Serif Devanagari
+Mukta
+
+Hindi:
+Noto Sans Devanagari
+
+Use:
+
+- Fluid typography with CSS clamp()
+- Large editorial headings
+- Comfortable paragraph widths
+- Generous whitespace
+- Thin architectural dividers
+- Subtle natural shadows
+- Refined rounded corners
+- Restrained golden detailing
+
+Use meaningful visual hierarchy throughout.
+
+==================================================
+04. CONTINUOUS 3D SCROLL STORYTELLING
+==================================================
+
+The homepage must operate as one connected cinematic journey.
+
+Build a persistent 3D environment that evolves as the visitor
+scrolls through the website.
+
+Use a continuous camera path with section-based keyframes,
+smooth interpolation and physically believable perspective.
+
+Create the following scene progression:
+
+00–05%    Cinematic introduction
+05–18%    Hero and coastal landscape
+18–28%    Biography and editorial transition
+28–38%    Leadership architecture
+38–48%    Audience photography
+48–58%    Community interactions
+58–70%    Interactive journey timeline
+70–80%    Meetings and public engagements
+80–88%    Culture and traditions
+88–95%    Interactive gallery
+95–100%   Contact and closing landscape
+
+Treat these percentages as creative guidance.
+
+Calculate actual trigger positions from responsive section
+dimensions instead of hardcoded document heights.
+
+The experience should transition naturally through:
+
+Morning sunlight
+Warm ivory interiors
+Architectural shadows
+Deep navy lighting
+Golden evening sunlight
+Coastal sunset
+
+Maintain content readability throughout.
+
+Do not use aggressive scroll hijacking.
+
+Users must always retain control of scrolling.
+
+==================================================
+05. GENUINE 3D ENVIRONMENT AND 4K GRAPHICS
+==================================================
+
+Create original high-quality 3D environments inspired by
+the Vasai–Virar region.
+
+Include the following graphical elements:
+
+A. VASAI FORT
+
+- Detailed stone architecture
+- Weathered stone materials
+- Architectural arches
+- Historic walls
+- Physically based materials
+- Ambient occlusion
+- Natural vegetation
+- Realistic depth and perspective
+- Soft directional shadows
+
+B. ARABIAN SEA AND COASTLINE
+
+- Procedural ocean shader
+- Gentle wave displacement
+- Fresnel reflections
+- Subtle sunlight reflections
+- Natural horizon
+- Atmospheric perspective
+- Distant coastal silhouettes
+
+C. TRADITIONAL MAHARASHTRIAN ARCHITECTURE
+
+- Decorative carved arches
+- Traditional window silhouettes
+- Subtle geometric detailing
+- Architectural pillars
+- Warm sandstone materials
+- Fine antique-gold accents
+
+D. FLOWING SAFFRON FABRIC
+
+Create a realistic animated fabric using:
+
+- Subdivided plane geometry
+- Custom vertex shader
+- Wind direction
+- Multiple wave frequencies
+- Natural fabric folds
+- Physically believable movement
+- Soft edge lighting
+
+The fabric should move gently through background environments
+and act as a visual connection between selected sections.
+
+Never cover faces, text or navigation.
+
+E. ATMOSPHERIC DETAILS
+
+- Soft volumetric light approximation
+- Subtle floating dust
+- Atmospheric fog
+- Carefully controlled bloom
+- Contact shadows
+- Natural colour grading
+- Soft reflections
+- Depth-based fading
+
+Use 4K textures where they improve visible quality.
+
+Support:
+
+- 4096px texture masters
+- PBR colour maps
+- Normal maps
+- Roughness maps
+- Ambient occlusion maps
+- KTX2 compressed textures
+- GLB and GLTF models
+- Draco or Meshopt compression
+- Level-of-detail geometry
+
+Use licensed or original assets.
+
+Where external models are unavailable, build the required
+architectural geometry procedurally.
+
+Do not leave empty model placeholders.
+
+==================================================
+06. CINEMATIC INTRODUCTION
+==================================================
+
+Create a short premium opening sequence.
+
+Maximum duration: 1.8 seconds.
+
+FRAME 01
+
+An ivory background fades into view.
+
+FRAME 02
+
+A thin golden architectural line gradually draws the
+outline of Vasai Fort.
+
+FRAME 03
+
+The Marathi name appears with a refined typography reveal:
+
+प्रज्ञा पाटील
+
+FRAME 04
+
+The English name appears:
+
+PRADNYA PATIL
+
+FRAME 05
+
+The architectural line transitions seamlessly into the
+actual 3D hero environment.
+
+Use GSAP timeline sequencing.
+
+Show this introduction only on the first visit.
+
+Provide a skip option.
+
+Disable the introduction for reduced-motion users.
+
+Do not delay access to the main content while loading
+decorative 3D assets.
+
+==================================================
+07. HERO SECTION — SIGNATURE EXPERIENCE
+==================================================
+
+Use the supplied transparent PNG:
+
+/images/pradnya/Pradnya_Patil_Hero_4K.png
+
+This is the primary hero portrait.
+
+Preserve her original face, skin texture, jewellery,
+white saree, body proportions and folded arms.
+
+Do not regenerate or animate her facial features.
+
+Do not apply artificial beauty filters.
+
+DESKTOP COMPOSITION
+
+Left side:
+45% typography and navigation.
+
+Right side:
+55% original transparent portrait.
+
+Background:
+Cinematic 3D Vasai Fort environment with coastline,
+golden sunlight and subtle flowing saffron fabric.
+
+Create seven independent visual layers:
+
+1. Atmospheric sky
+2. Distant coastline
+3. Three-dimensional Vasai Fort
+4. Animated fabric
+5. Original transparent portrait
+6. Editorial typography
+7. Navigation and controls
+
+MAIN TYPOGRAPHY
+
+Small heading:
+
+VASAI–VIRAR • MAHARASHTRA
+
+Main heading:
+
+Pradnya
+Patil
+
+Marathi name:
+
+प्रज्ञा पाटील
+
+Show the verified designation from the central data file.
+
+Buttons:
+
+Explore My Journey
+Contact Office
+
+Add an elegant animated scroll indicator.
+
+INITIAL ANIMATION
+
+0.0 seconds:
+Background atmosphere becomes visible.
+
+0.2 seconds:
+Architectural environment is revealed.
+
+0.4 seconds:
+Golden architectural details appear.
+
+0.5 seconds:
+Portrait container fades into view.
+
+0.7 seconds:
+Main typography reveals line by line.
+
+1.0 seconds:
+Buttons and navigation appear.
+
+1.3 seconds:
+The scene settles into its natural ambient state.
+
+SCROLL TRANSITION
+
+As the visitor scrolls:
+
+- Move the 3D camera gently forward.
+- Gradually change the background lighting.
+- Move the architecture through genuine perspective.
+- Reveal the next section through an architectural arch.
+- Fade the hero typography smoothly.
+- Transition the portrait container out naturally.
+
+Keep the actual photograph unchanged.
+
+Use subtle pointer-based camera movement on desktop.
+
+Maximum movement should be restrained and comfortable.
+
+==================================================
+08. ABOUT SECTION — CINEMATIC EDITORIAL DESIGN
+==================================================
+
+Use:
+
+/images/pradnya/769182850_1038875699125756_8489728144656171883_n.png
+
+This is the photograph of Pradnya Patil writing at a desk.
+
+Transition from the exterior 3D architecture into a refined
+ivory editorial environment.
+
+Create:
+
+- An elegant three-dimensional picture frame
+- A soft paper-textured background
+- Fine golden lines
+- Natural directional shadows
+- Subtle architectural details
+
+Display the original photograph within the frame.
+
+Reveal the biography paragraph by paragraph using
+scroll-controlled masking.
+
+Use the heading:
+
+Beyond the Public Stage
+
+Marathi:
+
+सार्वजनिक जीवनापलीकडे
+
+Keep the photograph composition intact.
+
+Add a Read Full Biography interaction.
+
+==================================================
+09. LEADERSHIP SECTION — ARCHITECTURAL TRANSITION
+==================================================
+
+Use:
+
+/images/pradnya/648918038_4484753638423871_648470933926053444_n.webp
+
+This is the green saree microphone photograph.
+
+Gradually transition the background from ivory into navy.
+
+Introduce an original 3D architectural arch with
+sandstone and antique-gold materials.
+
+The camera should travel towards the arch as the
+section enters the viewport.
+
+Display the photograph inside a large editorial frame.
+
+Reveal the heading:
+
+Leadership & Responsibilities
+
+Use subtle gold line animations and carefully timed
+typography reveals.
+
+Keep all verified information readable without scrolling
+through unnecessarily long pinned sections.
+
+==================================================
+10. FULL-SCREEN CINEMATIC PHOTOGRAPHY
+==================================================
+
+Use:
+
+/images/pradnya/668648418_4516065455292689_3079828965364731556_n.webp
+
+This is the rear-view audience photograph.
+
+Create a visually dramatic transition where the photograph's
+surrounding frame expands from a centered editorial layout
+to a full-width presentation.
+
+Use:
+
+- Animated clip-path
+- Soft navy gradient
+- Refined typography
+- Cinematic frame transitions
+- Subtle architectural foreground details
+
+Display:
+
+Public Addresses
+
+Marathi:
+
+जाहीर संबोधन
+
+Preserve the real photograph.
+
+Do not animate the audience or alter people within the image.
+
+==================================================
+11. COMMUNITY SECTION — IMMERSIVE IMAGE LAYOUT
+==================================================
+
+Use both photographs:
+
+/images/pradnya/618889911_4437999469765955_1607304345872687878_n.webp
+
+/images/pradnya/614891005_18341788432234450_5680478893223032546_n.webp
+
+Create a warm ivory environment with asymmetric editorial
+photography.
+
+The first photograph should occupy a large landscape frame.
+
+The second should occupy a vertical portrait frame.
+
+Create depth through:
+
+- Layered architectural frames
+- Different frame elevations
+- Gentle shadow changes
+- Scroll-controlled container reveals
+- Subtle decorative line movement
+
+Use the heading:
+
+Community Interactions
+
+Marathi:
+
+नागरिकांशी संवाद
+
+Provide verified event descriptions and accessible
+full-screen image previews.
+
+==================================================
+12. INTERACTIVE 3D JOURNEY TIMELINE
+==================================================
+
+Create a continuous golden path through a three-dimensional
+architectural environment.
+
+The path should gradually illuminate as the visitor scrolls.
+
+Use Three.js CatmullRomCurve3 and TubeGeometry to construct
+the timeline path.
+
+Each approved milestone should contain:
+
+- Verified year
+- Event date
+- Location
+- Description
+- Photograph
+- Read More button
+
+Use the existing journey photographs from the image
+configuration file.
+
+Desktop experience:
+
+- Three-dimensional curved timeline
+- Alternating editorial information panels
+- Scroll-synchronised camera movement
+- Active milestone highlighting
+
+Mobile experience:
+
+- Simplified vertical timeline
+- Animated golden progress line
+- Touch-friendly milestone cards
+- Natural native scrolling
+
+Do not fabricate dates, positions or accomplishments.
+
+==================================================
+13. MEETINGS, CULTURE AND GALLERY
+==================================================
+
+Maintain the image assignments from the existing project.
+
+MEETINGS:
+
+images.leadershipMeeting
+images.documentSubmission
+
+CULTURE:
+
+images.culturalPortrait
+images.lampLighting
+images.ceremonialEvent
+images.ganeshFestival
+
+EVENTS:
+
+images.youthEvent
+images.youthAward
+
+CONTACT:
+
+images.smilingPortrait
+
+For the meetings section, use a sophisticated editorial
+news layout.
+
+For culture, introduce subtle 3D carved architectural
+details and warm evening lighting.
+
+For the gallery, create an interactive digital exhibition
+with photographic frames arranged in a three-dimensional
+space on capable desktop devices.
+
+Allow the visitor to explore through:
+
+- Natural scrolling
+- Previous and next controls
+- Keyboard navigation
+- Touch gestures
+- Category filters
+- Full-screen viewing
+
+Provide a standard accessible masonry gallery as an
+alternative layout.
+
+Never compromise photograph clarity for visual effects.
+
+==================================================
+14. CINEMATIC CLOSING SECTION
+==================================================
+
+End the website with a full-width 3D coastal sunset.
+
+Include:
+
+- A soft orange evening sky
+- Procedural ocean waves
+- Distant Vasai Fort silhouette
+- Palm tree silhouettes
+- Warm atmospheric lighting
+- A subtle golden horizon
+- Very gentle fabric movement
+
+Display:
+
+Connect With Pradnya Patil
+
+Marathi:
+
+संपर्क साधा
+
+Show verified contact information and a clean contact form.
+
+Use an elegant navy footer that visually merges with
+the coastal environment.
+
+Include:
+
+- Office information
+- Social media links
+- Quick navigation
+- Language selector
+- Privacy policy
+- Copyright
+- Back to top
+
+The final scene should transition smoothly when the
+visitor returns to the top.
+
+==================================================
+15. MOBILE UI — COMPLETE NATIVE APP EXPERIENCE
+==================================================
+
+Create a dedicated mobile user interface.
+
+The mobile experience must feel like a professionally
+designed application.
+
+Do not simply shrink the desktop website.
+
+Use a dedicated responsive mobile application shell.
+
+MOBILE STRUCTURE
+
+- Compact sticky top app bar
+- Full-width content area
+- Native-style bottom navigation
+- Full-screen detail views
+- Swipeable galleries
+- Bottom sheets
+- Touch-friendly controls
+- Skeleton loading states
+- Pull-to-refresh where supported
+- Native-style page transitions
+- Safe-area support
+- Offline status indicator
+
+TOP APP BAR
+
+Height: 56–64px
+
+Left:
+Small personal name or profile identity.
+
+Right:
+Language selector
+Menu button
+
+Use an ivory background with subtle backdrop blur.
+
+BOTTOM NAVIGATION
+
+Create five permanent navigation tabs:
+
+1. Home
+2. Journey
+3. Updates
+4. Gallery
+5. Contact
+
+Use Lucide icons:
+
+House
+Route
+Newspaper
+Images
+Phone
+
+Bottom navigation design:
+
+- Floating ivory navigation surface
+- Subtle shadow
+- Rounded corners
+- Premium saffron active indicator
+- Animated active icon
+- Small readable labels
+- Smooth spring transitions
+- Minimum 44px touch targets
+- iPhone safe-area padding
+
+Preserve the active tab and scroll position when switching
+between views.
+
+Hide unnecessary desktop navigation elements on mobile.
+
+==================================================
+16. MOBILE HOMEPAGE DESIGN
+==================================================
+
+Build the mobile homepage using the following order.
+
+01. Compact app header
+
+02. Immersive hero portrait
+
+Use:
+
+Pradnya_Patil_Hero_4K.png
+
+The original portrait must be fully visible.
+
+Use a lightweight 3D coastal background.
+
+03. Name and verified designation
+
+04. Two primary action buttons
+
+05. Horizontal quick-access shortcuts:
+
+About
+Journey
+Events
+Office
+
+06. Latest verified updates
+
+07. Featured photographs
+
+08. Upcoming confirmed events
+
+09. Community interactions
+
+10. Contact information
+
+11. Install application prompt
+
+Use a restrained 8px spacing system.
+
+Mobile page backgrounds should remain warm ivory.
+
+Use 16–20px horizontal padding.
+
+Avoid oversized sections that require excessive scrolling.
+
+==================================================
+17. MOBILE APPLICATION MOTION GRAPHICS
+==================================================
+
+Implement refined application-style animations.
+
+- Tab switching with spring transitions
+- Shared-element image transitions
+- Swipe-to-dismiss image viewer
+- Bottom-sheet opening and closing
+- Smooth accordion expansion
+- Button press feedback
+- Animated navigation indicator
+- Skeleton loading transitions
+- Route transition animations
+- Subtle scroll-responsive app bar
+- Smooth modal transitions
+
+Recommended durations:
+
+Button press: 100–150ms
+Tab change: 200–300ms
+Route transition: 300–450ms
+Bottom sheet: 350–450ms
+Image viewer: 350–500ms
+
+Use hardware-accelerated CSS transforms and opacity.
+
+Support native browser back gestures.
+
+Avoid conflicts with vertical scrolling.
+
+==================================================
+18. COMPLETE PROGRESSIVE WEB APPLICATION
+==================================================
+
+Convert the entire website into a fully installable PWA.
+
+Use vite-plugin-pwa and Workbox.
+
+Create and configure:
+
+- Web application manifest
+- Service worker
+- Offline fallback page
+- Install application component
+- Application icons
+- Maskable icons
+- Apple touch icons
+- Update notification system
+- Network connectivity detection
+- Offline content caching
+- Standalone display support
+- Application shortcuts
+
+MANIFEST CONFIGURATION
+
+name: Pradnya Patil
+short_name: Pradnya Patil
+description: Personal website, public updates and office information.
+start_url: /
+scope: /
+display: standalone
+background_color: #FAF7F0
+theme_color: #F47B20
+orientation: any
+lang: en
+
+Generate original premium application icons using a
+simple PP monogram with ivory, navy and saffron colours.
+
+Create actual PNG files in the following sizes:
+
+48 × 48
+72 × 72
+96 × 96
+128 × 128
+144 × 144
+152 × 152
+180 × 180
+192 × 192
+384 × 384
+512 × 512
+
+Create separate maskable icons:
+
+192 × 192
+512 × 512
+
+APPLICATION SHORTCUTS
+
+- Latest Updates
+- Photo Gallery
+- Contact Office
+- Public Journey
+
+Each shortcut must open its corresponding working route.
+
+==================================================
+19. PWA INSTALLATION EXPERIENCE
+==================================================
+
+Create a premium installation bottom sheet.
+
+Show it after meaningful interaction with the website.
+
+Do not interrupt the first hero experience.
+
+INSTALLATION SHEET CONTENT
+
+Application icon
+
+Pradnya Patil
+
+Install this website on your home screen for quick access
+to updates, photographs and office information.
+
+Buttons:
+
+Install App
+Maybe Later
+
+ANDROID AND SUPPORTED BROWSERS:
+
+Use the native beforeinstallprompt event where supported.
+
+IPHONE AND IPAD:
+
+When direct installation is unavailable, display accurate
+instructions for adding the website to the home screen
+through the browser's sharing menu.
+
+Do not display a fake installation success message.
+
+Detect existing standalone mode.
+
+Once installed, hide installation prompts.
+
+Respect dismissed prompts and avoid repeated interruptions.
+
+==================================================
+20. OFFLINE MODE AND CACHE MANAGEMENT
+==================================================
+
+Create a reliable service worker caching strategy.
+
+PRECACHE:
+
+- Application shell
+- Core CSS
+- Essential JavaScript
+- Application icons
+- Offline page
+- Essential fonts
+- Basic navigation
+- Optimised hero thumbnail
+
+STALE WHILE REVALIDATE:
+
+- Approved public photographs
+- Biography
+- Public event pages
+- Public gallery thumbnails
+
+NETWORK FIRST:
+
+- Latest updates
+- Event information
+- Public office information
+
+CACHE FIRST:
+
+- Versioned static assets
+- Compressed 3D models
+- Optimised textures
+
+Do not automatically download every 4K asset during
+application installation.
+
+Do not cache:
+
+- Private contact submissions
+- Authentication responses
+- Personal information
+- Administrative pages
+- Sensitive API responses
+
+When offline:
+
+Display previously cached public content where available.
+
+Show a small offline indicator.
+
+Disable network-dependent form submissions with a clear
+explanation.
+
+Provide a Retry Connection button.
+
+Remove obsolete caches when deploying new application versions.
+
+Show a user-controlled update notification when a new
+version becomes available.
+
+==================================================
+21. ADAPTIVE 3D GRAPHICS ENGINE
+==================================================
+
+Develop a device-aware graphics system.
+
+QUALITY LEVEL 1 — ULTRA
+
+For high-performance desktop devices.
+
+- 4K texture masters
+- High-detail geometry
+- Dynamic lighting
+- High-quality shadows
+- Ocean shaders
+- Fabric simulation
+- Controlled postprocessing
+- Maximum DPR 2
+
+QUALITY LEVEL 2 — HIGH
+
+For modern laptops and capable tablets.
+
+- 2K textures
+- Optimised geometry
+- Reduced shadow resolution
+- Lightweight atmospheric effects
+- Maximum DPR 1.5
+
+QUALITY LEVEL 3 — MOBILE
+
+For modern smartphones.
+
+- 1024px textures
+- Simplified geometry
+- Baked lighting
+- Reduced particles
+- Lightweight shaders
+- Maximum DPR 1.5
+
+QUALITY LEVEL 4 — LITE
+
+For low-performance devices and reduced motion.
+
+- Optimised static architectural backgrounds
+- Native CSS transitions
+- No heavy WebGL effects
+- Minimal GPU consumption
+- Full content accessibility
+
+Automatically adapt quality based on measured frame rate,
+WebGL capability, available performance signals and user
+preferences.
+
+Provide a manual visual quality option inside settings.
+
+Never force 4K rendering on every device.
+
+==================================================
+22. ADVANCED PERFORMANCE OPTIMISATION
+==================================================
+
+Implement:
+
+- Dynamic imports
+- Route-based code splitting
+- Lazy loading of 3D scenes
+- Progressive texture loading
+- GPU resource disposal
+- Geometry instancing
+- Frustum culling
+- Texture compression
+- Responsive image sources
+- WebP and AVIF derivatives
+- Intersection Observer
+- Efficient scroll listeners
+- WebGL context recovery
+- Visibility-based animation pausing
+
+Pause unnecessary rendering when:
+
+- The browser tab is hidden.
+- A scene is outside the viewport.
+- The device enters reduced-motion mode.
+- A modal covers the complete 3D scene.
+
+Use optimised image derivatives.
+
+Retain the original 4K transparent portrait as the master.
+
+Generate responsive transparent portrait versions:
+
+480px
+768px
+1024px
+1440px
+2048px
+4096px
+
+Preserve the transparency and original appearance.
+
+Target performance:
+
+Desktop: 60 FPS
+Capable mobile: 60 FPS
+Lower-performance mobile: stable 30 FPS
+
+Lighthouse targets:
+
+Performance: 90+
+Accessibility: 95+
+Best Practices: 95+
+SEO: 95+
+
+LCP below 2.5 seconds.
+CLS below 0.1.
+INP below 200ms.
+
+Measure and report actual results.
+
+==================================================
+23. MULTILINGUAL APPLICATION EXPERIENCE
+==================================================
+
+Support:
+
+Marathi
+English
+Hindi
+
+The complete website and PWA must support all three languages.
+
+Translate:
+
+- Navigation
+- Bottom navigation
+- Headings
+- Biography
+- Gallery
+- Events
+- Contact form
+- Installation instructions
+- Offline messages
+- Error messages
+- Settings
+- Update notifications
+
+Remember language preferences across sessions.
+
+Ensure Marathi typography remains readable on small screens.
+
+==================================================
+24. PROJECT ARCHITECTURE
+==================================================
+
+Create a clean modular structure.
+
+src/
+  components/
+    desktop/
+      DesktopNavbar.tsx
+      DesktopHero.tsx
+      CinematicSection.tsx
+      EditorialSection.tsx
+      JourneyTimeline.tsx
+      DesktopFooter.tsx
+
+    mobile/
+      MobileAppShell.tsx
+      MobileHeader.tsx
+      MobileHero.tsx
+      BottomNavigation.tsx
+      QuickActions.tsx
+      MobileGallery.tsx
+      MobileTimeline.tsx
+      BottomSheet.tsx
+      MobileSettings.tsx
+
+    pwa/
+      InstallPrompt.tsx
+      IOSInstallGuide.tsx
+      OfflineIndicator.tsx
+      UpdateNotification.tsx
+      NetworkStatus.tsx
+
+    shared/
+      LanguageSelector.tsx
+      ImageViewer.tsx
+      ContactForm.tsx
+      LoadingScreen.tsx
+      ErrorBoundary.tsx
+
+  three/
+    Experience.tsx
+    SceneController.tsx
+    CameraController.tsx
+    LightingController.tsx
+    QualityController.tsx
+    VasaiFort.tsx
+    CoastalEnvironment.tsx
+    Ocean.tsx
+    SaffronFabric.tsx
+    Architecture.tsx
+    GoldenTimeline.tsx
+    AtmosphericParticles.tsx
+    SunsetEnvironment.tsx
+
+  shaders/
+    oceanVertex.glsl
+    oceanFragment.glsl
+    fabricVertex.glsl
+    fabricFragment.glsl
+
+  animations/
+    scrollTimeline.ts
+    heroAnimation.ts
+    sectionReveal.ts
+    pageTransitions.ts
+    mobileTransitions.ts
+
+  hooks/
+    useDevicePerformance.ts
+    useReducedMotion.ts
+    useScrollProgress.ts
+    usePWAInstall.ts
+    useNetworkStatus.ts
+
+  data/
+    images.ts
+    biography.ts
+    events.ts
+    journey.ts
+    contact.ts
+
+  locales/
+    en.json
+    mr.json
+    hi.json
+
+public/
+  images/
+  models/
+  textures/
+  icons/
+  offline.html
+
+vite.config.ts
+
+==================================================
+25. FINAL IMPLEMENTATION AND QUALITY CHECK
+==================================================
+
+Complete all functionality.
+
+Do not stop after creating the homepage.
+
+Do not deliver a static mockup.
+
+Ensure the following features are implemented:
+
+[ ] Complete desktop website
+[ ] Continuous cinematic scrolling
+[ ] Genuine 3D architecture
+[ ] Interactive Three.js environment
+[ ] Custom ocean shaders
+[ ] Animated saffron fabric
+[ ] Responsive original photographs
+[ ] Complete mobile application shell
+[ ] Working bottom navigation
+[ ] Complete PWA manifest
+[ ] Registered service worker
+[ ] Functional installation experience
+[ ] Offline fallback
+[ ] Application icons
+[ ] Update notifications
+[ ] Three language support
+[ ] Accessible navigation
+[ ] Functional gallery
+[ ] Working contact integration when configured
+[ ] Responsive layouts
+[ ] Reduced-motion alternative
+[ ] Optimised graphics
+[ ] WebGL fallback
+[ ] SEO metadata
+[ ] Production build
+[ ] Vercel-compatible deployment configuration
+
+Test the production build.
+
+Check for missing files, broken routes, missing assets,
+runtime exceptions, TypeScript errors and horizontal overflow.
+
+Test installation and offline behaviour where browser
+support allows.
+
+Keep unavailable services clearly identified.
+
+Do not fabricate information, public achievements,
+personal details, quotes or official endorsements.
+
+Maintain an unofficial concept label until the website
+has been approved.
+
+Deliver the complete working source code.
+
+The final product should feel like a premium cinematic
+website on desktop and a polished installable application
+on mobile.

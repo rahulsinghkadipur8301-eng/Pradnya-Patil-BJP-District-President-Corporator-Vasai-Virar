@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — Pradnya Patil</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FAF7F0;
+        color: #10243B;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 24px;
+      }
+      .card {
+        max-width: 440px;
+        background: #FFFFFF;
+        border: 1px solid rgba(184, 148, 85, 0.35);
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+        box-shadow: 0 20px 45px rgba(16, 36, 59, 0.08);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #B89455;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 12px 0 8px;
+        font-size: 28px;
+        color: #10243B;
+      }
+      p {
+        margin: 0 0 24px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #4A5568;
+      }
+      button {
+        background: #10243B;
+        color: #FAF7F0;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #F47B20;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="eyebrow">Vasai–Virar • Maharashtra</div>
+      <h1>Currently Offline</h1>
+      <p>
+        You appear to be disconnected from the internet. Previously visited pages and cached photographs remain available when you reconnect.
+      </p>
+      <button onclick="window.location.reload()">Retry Connection</button>
+    </main>
+  </body>
+</html>
