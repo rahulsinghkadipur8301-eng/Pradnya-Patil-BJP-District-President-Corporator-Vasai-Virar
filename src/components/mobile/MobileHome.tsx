@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import type {LanguageCode} from "../../data/biography";
 import {images} from "../../data/images";
@@ -61,27 +61,105 @@ export const MobileHome: React.FC = () => {
     return () => ctx.revert();
   }, [quality.reducedMotion]);
 
+  const role1Ref = useRef<HTMLParagraphElement | null>(null);
+  const role2Ref = useRef<HTMLParagraphElement | null>(null);
+  const [roleSizes, setRoleSizes] = useState<{r1: number; r2: number; loc: number}>({
+    r1: 17.5,
+    r2: 16.5,
+    loc: 15,
+  });
+
+  // Fit both designations cleanly onto one single line matching exact 390px reference proportions
+  useEffect(() => {
+    let disposed = false;
+    let rafId = 0;
+
+    const fitLine = (el: HTMLParagraphElement | null, desiredPx: number, maxWidth: number) => {
+      if (!el) return desiredPx;
+      const prev = el.style.fontSize;
+      el.style.fontSize = `${desiredPx}px`;
+      const measured = el.getBoundingClientRect().width;
+      el.style.fontSize = prev;
+      if (measured <= 0 || measured <= maxWidth) return desiredPx;
+      return Math.max(10.5, Number(((desiredPx * maxWidth) / measured).toFixed(2)));
+    };
+
+    const measure = () => {
+      if (disposed) return;
+      const vw = Math.min(window.innerWidth || 390, 480);
+      const scale = vw / 390;
+      const maxWidth = vw * 0.94;
+      const r1 = fitLine(role1Ref.current, Number((17.5 * scale).toFixed(2)), maxWidth);
+      const r2 = fitLine(role2Ref.current, Number((16.5 * scale).toFixed(2)), maxWidth);
+      const loc = Number(Math.max(12, Math.min(18, 15 * scale)).toFixed(2));
+      setRoleSizes((prev) =>
+        Math.abs(prev.r1 - r1) < 0.2 && Math.abs(prev.r2 - r2) < 0.2 && Math.abs(prev.loc - loc) < 0.2
+          ? prev
+          : {r1, r2, loc}
+      );
+    };
+
+    const schedule = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+
+    schedule();
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (!disposed) schedule();
+      });
+    }
+    window.addEventListener("resize", schedule, {passive: true});
+    return () => {
+      disposed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [lang]);
+
   return (
     <main id="main-content" className="bg-transparent">
-      {/* 01 — Full-screen Mobile & PWA Hero: centered gold-beveled 3D name, borderless designations over vivid moving mosaic, sharp unblurred portrait */}
+      {/* 01 — Full-screen Mobile & PWA Hero: exact matte black typography with thin champagne gold backing */}
       <section
         id="hero"
         ref={heroRef}
         aria-label={t("sections.hero.title")}
         className="mobile-hero-section px-4 flex flex-col justify-between"
       >
-        <div ref={fgRef} className="relative z-20 flex w-full flex-col items-center text-center pt-1 gap-1.5">
-          {/* Location line with tapering gold horizontal rules */}
-          <div className="hero-seq-mr flex w-full max-w-[330px] items-center justify-center gap-2.5">
-            <span className="hero-gold-wing-left" aria-hidden="true" />
-            <span className="hero-text-halo whitespace-nowrap text-[12px] font-extrabold tracking-[0.06em] text-[#0A0A0A]">
+        <div
+          ref={fgRef}
+          data-mobile-hero-typo
+          className="relative z-20 -mx-4 flex w-screen max-w-[100vw] flex-col items-center justify-center text-center pt-0.5 gap-1"
+        >
+          {/* Location line with sleek tapered muted champagne gold horizontal rules */}
+          <div className="hero-seq-mr flex w-full max-w-[92vw] items-center justify-center gap-3 px-2">
+            <span
+              className="block h-[2.5px] flex-1 max-w-[78px] bg-[#C5A059]"
+              style={{clipPath: "polygon(0 50%, 100% 0, 100% 100%)"}}
+              aria-hidden="true"
+            />
+            <span
+              className="whitespace-nowrap font-bold leading-[1.2] tracking-[0.02em] text-[#000000]"
+              style={{
+                fontFamily: "'Noto Serif Devanagari', 'Mukta', serif",
+                fontSize: `${roleSizes.loc}px`,
+              }}
+            >
               {profileIdentity.location[lang]}
             </span>
-            <span className="hero-gold-wing-right" aria-hidden="true" />
+            <span
+              className="block h-[2.5px] flex-1 max-w-[78px] bg-[#C5A059]"
+              style={{clipPath: "polygon(0 0, 100% 50%, 0 100%)"}}
+              aria-hidden="true"
+            />
           </div>
 
-          {/* Centered single-line pure black 3D text with rich golden backing */}
-          <div className="w-[calc(100%+18px)] -mx-2 max-w-[440px]">
+          {/* Pure matte black English & Marathi names with thin #C5A059 dimensional offset */}
+          <div className="w-full overflow-visible">
             <HeroTypography3D
               firstName={t("hero.firstName")}
               lastName={t("hero.lastName")}
@@ -91,16 +169,32 @@ export const MobileHome: React.FC = () => {
             />
           </div>
 
-          {/* Centered borderless designations with crisp gold hairline divider */}
+          {/* Single-line pure matte black designations with thin solid #C5A059 separator */}
           <div
             id="party"
-            className="hero-seq-role flex w-full max-w-[356px] flex-col items-center gap-1 px-2"
+            className="hero-seq-role flex w-full flex-col items-center justify-center gap-1 px-2"
           >
-            <p className="hero-text-halo text-[14px] font-extrabold leading-[1.3] text-[#060606]">
+            <p
+              ref={role1Ref}
+              data-mobile-hero-role1
+              className="whitespace-nowrap font-bold leading-[1.22] text-[#000000]"
+              style={{
+                fontFamily: "'Noto Serif Devanagari', 'Mukta', sans-serif",
+                fontSize: `${roleSizes.r1}px`,
+              }}
+            >
               {profileIdentity.designation.role[lang]}
             </p>
-            <span className="hero-designation-divider" aria-hidden="true" />
-            <p className="hero-text-halo text-[13px] font-bold leading-[1.3] text-[#0A0A0A]">
+            <span className="block h-[1.5px] w-[min(86%,336px)] bg-[#C5A059]" aria-hidden="true" />
+            <p
+              ref={role2Ref}
+              data-mobile-hero-role2
+              className="whitespace-nowrap font-bold leading-[1.22] text-[#000000]"
+              style={{
+                fontFamily: "'Noto Serif Devanagari', 'Mukta', sans-serif",
+                fontSize: `${roleSizes.r2}px`,
+              }}
+            >
               {profileIdentity.designation.secondaryRole[lang]}
             </p>
           </div>

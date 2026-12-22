@@ -27,7 +27,7 @@ export default defineConfig(() => {
         manifest: {
           id: '/',
           name: 'Pradnya Patil',
-          short_name: 'Pradnya Patil',
+          short_name: 'Pradnya',
           description: 'Public updates, events and office information.',
           start_url: '/',
           scope: '/',

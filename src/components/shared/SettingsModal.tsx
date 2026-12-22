@@ -3,6 +3,7 @@ import React, {useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
 import {useAppStore, type VisualQuality} from "../../store/appStore";
+import {PWAInstallButton} from "../pwa/PWAInstallButton";
 
 const QUALITIES: Array<{id: VisualQuality; key: string}> = [
   {id: "auto", key: "settings.auto"},
@@ -114,11 +115,12 @@ export const SettingsModal: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-[#B89455]/25 pt-3 text-right">
+        <div className="flex items-center justify-between gap-3 border-t border-[#B89455]/25 pt-3">
+          <PWAInstallButton compact />
           <Link
             to="/settings"
             onClick={() => setSettingsOpen(false)}
-            className="text-xs font-bold uppercase tracking-wider text-[#F47B20] hover:text-[#10243B]"
+            className="text-xs font-bold uppercase tracking-wider text-[#F47B20] hover:text-[#10243B] whitespace-nowrap"
           >
             {t("settings.title")} →
           </Link>

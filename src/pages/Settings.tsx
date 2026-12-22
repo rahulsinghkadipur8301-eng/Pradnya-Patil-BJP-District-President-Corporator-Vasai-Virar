@@ -1,8 +1,9 @@
-import {ArrowLeft, Check, Download, Info, Share, Shield, SlidersHorizontal, Sparkles} from "lucide-react";
+import {ArrowLeft, Bell, BellOff, Check, Info, Shield, SlidersHorizontal, Sparkles} from "lucide-react";
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
-import {usePWAInstall} from "../hooks/usePWAInstall";
+import {PWAInstallButton} from "../components/pwa/PWAInstallButton";
+import {useEventNotifications} from "../hooks/useEventNotifications";
 import {useAppStore, type VisualQuality} from "../store/appStore";
 
 const LANGUAGES = [
@@ -27,7 +28,15 @@ export const Settings: React.FC = () => {
   const animationsEnabled = useAppStore((s) => s.animationsEnabled);
   const setAnimationsEnabled = useAppStore((s) => s.setAnimationsEnabled);
   const lastRefreshedAt = useAppStore((s) => s.lastRefreshedAt);
-  const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
+  const {
+    isSupported,
+    permission,
+    enabled: alertsEnabled,
+    feedback: alertFeedback,
+    enableAlerts,
+    disableAlerts,
+    sendTestNotification,
+  } = useEventNotifications();
 
   const refreshedFormatted = lastRefreshedAt
     ? new Date(lastRefreshedAt).toLocaleString()
@@ -143,32 +152,77 @@ export const Settings: React.FC = () => {
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#B89455]">
             {t("settings.installSection")}
           </h2>
-          {isInstalled ? (
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#174C3C]">
-              <Check className="h-4 w-4" />
-              <span>{t("pwa.installedBadge")}</span>
-            </p>
-          ) : isInstallable ? (
-            <button
-              type="button"
-              onClick={() => void install()}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10243B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F47B20]"
-            >
-              <Download className="h-4 w-4" />
-              <span>{t("pwa.installBtn")}</span>
-            </button>
-          ) : isIOS ? (
-            <div className="glass-pill rounded-xl p-3 text-xs text-[#10243B] space-y-1">
-              <p className="font-bold">{t("pwa.iosTitle")}</p>
-              <p className="flex items-center gap-1.5">
-                <Share className="h-3.5 w-3.5 text-[#F47B20]" />
-                <span>{t("pwa.iosStep1")}</span>
-              </p>
-              <p>2. {t("pwa.iosStep2")}</p>
+          <p className="text-xs leading-relaxed text-[#4A5568]">{t("pwa.installBody")}</p>
+          <PWAInstallButton />
+        </section>
+
+        {/* Event & Update Alerts */}
+        <section className="glass-card rounded-2xl p-5 space-y-3">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#10243B]">
+                {alertsEnabled ? (
+                  <Bell className="h-4 w-4 text-[#C95013]" />
+                ) : (
+                  <BellOff className="h-4 w-4 text-[#526174]" />
+                )}
+                <span>{t("pwa.alertsTitle")}</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[#4A5568]">{t("pwa.alertsDesc")}</p>
             </div>
-          ) : (
-            <p className="text-xs text-[#4A5568]">{t("pwa.installBody")}</p>
-          )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {alertsEnabled ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    void sendTestNotification(
+                      t("pwa.alertWelcomeTitle"),
+                      t("pwa.alertWelcomeBody")
+                    )
+                  }
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#0B1F35] px-4 py-2 text-xs font-semibold text-[#FCF9F2] hover:bg-[#C95013] transition-colors"
+                >
+                  <Bell className="h-3.5 w-3.5" />
+                  <span>{t("pwa.alertsTest")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={disableAlerts}
+                  className="min-h-[42px] rounded-xl border border-[#B89455]/40 px-4 py-2 text-xs font-semibold text-[#0B1F35] hover:border-[#C95013] transition-colors"
+                >
+                  {t("pwa.alertsDisable")}
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  void enableAlerts(
+                    t("pwa.alertWelcomeTitle"),
+                    t("pwa.alertWelcomeBody")
+                  )
+                }
+                disabled={!isSupported}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#C95013] px-4 py-2 text-xs font-semibold text-white hover:bg-[#A8410E] disabled:opacity-50 transition-colors"
+              >
+                <Bell className="h-3.5 w-3.5" />
+                <span>{t("pwa.alertsEnable")}</span>
+              </button>
+            )}
+          </div>
+
+          {!isSupported || alertFeedback === "unsupported" ? (
+            <p className="text-xs font-medium text-[#856125]">{t("pwa.alertsUnsupported")}</p>
+          ) : permission === "denied" || alertFeedback === "blocked" ? (
+            <p className="text-xs font-medium text-[#B91C1C]">{t("pwa.alertsBlocked")}</p>
+          ) : alertFeedback === "sent" ? (
+            <p className="text-xs font-medium text-[#174C3C]">{t("pwa.alertsSent")}</p>
+          ) : alertsEnabled ? (
+            <p className="text-xs font-medium text-[#174C3C]">{t("pwa.alertsEnabled")}</p>
+          ) : null}
         </section>
 
         {/* Privacy & App Info */}

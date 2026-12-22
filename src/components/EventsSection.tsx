@@ -1,9 +1,10 @@
-import {ArrowRight, MapPin} from "lucide-react";
+import {ArrowRight, Bell, BellRing, MapPin} from "lucide-react";
 import React, {useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
 import type {LanguageCode} from "../data/biography";
 import {eventsData, type EventCategory} from "../data/events";
+import {useEventNotifications} from "../hooks/useEventNotifications";
 import {CinematicImage} from "./shared/CinematicImage";
 import {FullScreenSection} from "./shared/FullScreenSection";
 import {SectionHeading} from "./shared/SectionHeading";
@@ -21,6 +22,7 @@ export const EventsSection: React.FC = () => {
   const {t, i18n} = useTranslation();
   const lang = (i18n.language as LanguageCode) || "mr";
   const [selectedCategory, setSelectedCategory] = useState<EventCategory>("all");
+  const {subscribedEventIds, toggleEventAlert} = useEventNotifications();
 
   // Only render filter tabs that have items
   const availableCategories = useMemo(
@@ -115,7 +117,7 @@ export const EventsSection: React.FC = () => {
                 <p className="text-sm sm:text-[15px] leading-relaxed text-[#526174]">{ev.summary[lang]}</p>
               </div>
 
-              <div className="mt-5 border-t border-[#B58A45]/20 pt-3">
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#B58A45]/20 pt-3">
                 <Link
                   to={`/events/${ev.id}`}
                   className="btn-arrow-slide inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#B0430D] hover:text-[#0B1F35] transition-colors"
@@ -123,6 +125,30 @@ export const EventsSection: React.FC = () => {
                   <span>{t("sections.meetings.readMore")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+                {(() => {
+                  const saved = subscribedEventIds.includes(ev.id);
+                  return (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void toggleEventAlert(ev.id, ev.title[lang], ev.summary[lang])
+                      }
+                      aria-pressed={saved}
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        saved
+                          ? "border-[#174C3C]/35 bg-[#174C3C]/10 text-[#174C3C]"
+                          : "border-[#B58A45]/35 bg-white/80 text-[#0B1F35] hover:border-[#C95013] hover:text-[#C95013]"
+                      }`}
+                    >
+                      {saved ? (
+                        <BellRing className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <Bell className="h-3.5 w-3.5 shrink-0" />
+                      )}
+                      <span>{saved ? t("pwa.eventReminded") : t("pwa.eventRemind")}</span>
+                    </button>
+                  );
+                })()}
               </div>
             </article>
           ))}

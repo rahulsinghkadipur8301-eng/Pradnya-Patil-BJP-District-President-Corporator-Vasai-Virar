@@ -1,9 +1,10 @@
 import {ExternalLink, Facebook, Instagram} from "lucide-react";
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
+import igProfileShowcase from "../Marathi profile with colorful cultural posters.png";
+import type {LanguageCode} from "../data/biography";
 import {images} from "../data/images";
 import {profileIdentity, socialLinks} from "../data/social";
-import type {LanguageCode} from "../data/biography";
 import {FullScreenSection} from "./shared/FullScreenSection";
 import {RevealParagraph} from "./shared/RevealText";
 import {SectionHeading} from "./shared/SectionHeading";
@@ -39,7 +40,7 @@ export const SocialConnectSection: React.FC = () => {
       animationType="editorial"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
-        {/* Left: Editorial Copy & Verified Links */}
+        {/* Left: Editorial Copy (no duplicate Instagram/Facebook buttons) */}
         <div className="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-8 space-y-5">
           <SectionHeading
             number={t("sections.social.num")}
@@ -55,52 +56,24 @@ export const SocialConnectSection: React.FC = () => {
             {t("sections.social.previewLabel")}
           </p>
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            <a
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-editorial-primary btn-arrow-slide inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-            >
-              <Instagram className="h-4 w-4" />
-              <span>{t("sections.social.instagramBtn")}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-
-            <a
-              href={socialLinks.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-editorial-secondary btn-arrow-slide inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-            >
-              <Facebook className="h-4 w-4" />
-              <span>{t("sections.social.facebookBtn")}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold text-[#0B1F35]">
+            <span className="inline-flex items-center gap-1.5">
+              <Instagram className="h-3.5 w-3.5 text-[#C95013]" />
+              <span>{socialLinks.instagramHandle}</span>
+            </span>
+            <span aria-hidden="true" className="text-[#B58A45]">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Facebook className="h-3.5 w-3.5 text-[#0B1F35]" />
+              <span>{socialLinks.facebookLabel}</span>
+            </span>
           </div>
         </div>
 
-        {/* Right: Compact Native Social Profile Card (no oversized phone bezel) */}
+        {/* Right: Native Social Profile Showcase Card (single CTA, full IG screenshot on IG tab) */}
         <div className="lg:col-span-6">
-          <div className="mx-auto max-w-md rounded-[22px] border border-[#B58A45]/35 bg-white p-4 sm:p-5 shadow-[0_12px_32px_rgba(11,31,53,0.09)] space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={images.heroCutoutResponsive.w480}
-                  alt={profileIdentity.name[lang]}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-12 w-12 shrink-0 rounded-full border border-[#B58A45]/40 bg-[#FCF9F2] object-cover object-top"
-                />
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#0B1F35] truncate">{activeHandle}</p>
-                  <p className="text-xs font-medium text-[#856125] truncate">
-                    {activeChannelName} · {t("sections.social.officialChannel")}
-                  </p>
-                </div>
-              </div>
-            </div>
-
+          <div className="mx-auto max-w-[390px] rounded-[22px] border border-[#B58A45]/35 bg-white p-3.5 sm:p-4 shadow-[0_12px_32px_rgba(11,31,53,0.09)] space-y-3.5">
             <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#FAF7F0] p-1 border border-[#B58A45]/25">
               <button
                 type="button"
@@ -124,19 +97,58 @@ export const SocialConnectSection: React.FC = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
-              {previewPhotos.map((item, i) => (
-                <div key={i} className="aspect-square overflow-hidden rounded-xl bg-[#EDE2D1]">
+            {isInsta ? (
+              <a
+                href={socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${profileIdentity.name[lang]} ${socialLinks.instagramHandle}`}
+                className="block overflow-hidden rounded-2xl border border-[#B58A45]/30 bg-[#0A0D10] shadow-[0_8px_24px_rgba(11,31,53,0.14)]"
+              >
+                <img
+                  src={igProfileShowcase}
+                  alt={`${profileIdentity.name[lang]} ${socialLinks.instagramHandle}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full select-none"
+                />
+              </a>
+            ) : (
+              <>
+                <div className="flex items-center gap-3 min-w-0 px-1">
                   <img
-                    src={item.src}
-                    alt={item.alt}
+                    src={images.heroPortrait}
+                    alt={profileIdentity.name[lang]}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-[50%_22%]"
+                    className="h-12 w-12 shrink-0 rounded-full border border-[#C5A059]/60 bg-[#FCF9F2] object-cover object-top"
                   />
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#0B1F35] truncate leading-tight">
+                      {profileIdentity.name[lang]}
+                    </p>
+                    <p className="text-xs font-semibold text-[#263443] truncate">{activeHandle}</p>
+                    <p className="text-[11px] font-medium text-[#856125] truncate">
+                      {activeChannelName} · {t("sections.social.officialChannel")}
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
+
+                <div className="grid grid-cols-4 gap-2">
+                  {previewPhotos.map((item, i) => (
+                    <div key={i} className="aspect-square overflow-hidden rounded-xl bg-[#EDE2D1]">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-[50%_22%]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
 
             <a
               href={activeUrl}

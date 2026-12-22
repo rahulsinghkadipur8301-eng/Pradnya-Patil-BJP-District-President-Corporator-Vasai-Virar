@@ -151,7 +151,16 @@ const HeroSlideBackgroundInner: React.FC = () => {
       });
     };
 
-    const ro = new ResizeObserver(resize);
+    let resizeRaf = 0;
+    const scheduleResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resize();
+      });
+    };
+
+    const ro = new ResizeObserver(scheduleResize);
     ro.observe(container);
 
     const io = new IntersectionObserver(([entry]) => {
@@ -184,6 +193,7 @@ const HeroSlideBackgroundInner: React.FC = () => {
 
     return () => {
       disposed = true;
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       window.clearTimeout(fallbackTimer);
       ro.disconnect();
       io.disconnect();

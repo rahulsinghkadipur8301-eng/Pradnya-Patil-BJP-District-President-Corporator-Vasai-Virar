@@ -15,6 +15,21 @@ import {MobileAppShell} from "./shells/MobileAppShell";
 import {TabletShell} from "./shells/TabletShell";
 import {useAppStore} from "./store/appStore";
 
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  importer: () => Promise<{default: T}>
+) {
+  return lazy(() =>
+    importer().catch(
+      () =>
+        new Promise<{default: T}>((resolve, reject) => {
+          window.setTimeout(() => {
+            importer().then(resolve).catch(reject);
+          }, 600);
+        })
+    )
+  );
+}
+
 const loadAbout = () => import("./pages/About");
 const loadJourney = () => import("./pages/Journey");
 const loadEvents = () => import("./pages/Events");
@@ -24,14 +39,14 @@ const loadContact = () => import("./pages/Contact");
 const loadSettings = () => import("./pages/Settings");
 const loadLegalPage = () => import("./pages/LegalPage");
 
-const About = lazy(loadAbout);
-const Journey = lazy(loadJourney);
-const Events = lazy(loadEvents);
-const EventDetails = lazy(loadEventDetails);
-const Gallery = lazy(loadGallery);
-const Contact = lazy(loadContact);
-const Settings = lazy(loadSettings);
-const LegalPage = lazy(loadLegalPage);
+const About = lazyWithRetry(loadAbout);
+const Journey = lazyWithRetry(loadJourney);
+const Events = lazyWithRetry(loadEvents);
+const EventDetails = lazyWithRetry(loadEventDetails);
+const Gallery = lazyWithRetry(loadGallery);
+const Contact = lazyWithRetry(loadContact);
+const Settings = lazyWithRetry(loadSettings);
+const LegalPage = lazyWithRetry(loadLegalPage);
 
 const ScrollCoordinator: React.FC<{isMobile: boolean}> = ({isMobile}) => {
   const location = useLocation();
@@ -63,10 +78,11 @@ const ScrollCoordinator: React.FC<{isMobile: boolean}> = ({isMobile}) => {
     if (conn?.saveData) return;
 
     const prefetch = () => {
-      void loadAbout();
-      void loadEvents();
-      void loadGallery();
-      void loadContact();
+      if (typeof navigator !== "undefined" && !navigator.onLine) return;
+      void loadAbout().catch(() => undefined);
+      void loadEvents().catch(() => undefined);
+      void loadGallery().catch(() => undefined);
+      void loadContact().catch(() => undefined);
     };
 
     const win = window as Window & {

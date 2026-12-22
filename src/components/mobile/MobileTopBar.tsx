@@ -4,6 +4,7 @@ import {useTranslation} from "react-i18next";
 import {Link, useLocation} from "react-router-dom";
 import {useAppStore} from "../../store/appStore";
 import {ScrollProgress} from "../motion/MotionPrimitives";
+import {PWAInstallButton} from "../pwa/PWAInstallButton";
 import {LanguageSelector} from "../shared/LanguageSelector";
 import {SocialIcons} from "../shared/SocialIcons";
 
@@ -118,7 +119,11 @@ export const MobileTopBar: React.FC = () => {
               })}
             </nav>
 
-            <div className="mt-4 flex items-center justify-between border-t border-[#B58A45]/20 pt-3">
+            <div className="mt-3">
+              <PWAInstallButton compact className="w-full" />
+            </div>
+
+            <div className="mt-3.5 flex items-center justify-between border-t border-[#B58A45]/20 pt-3">
               <SocialIcons size="sm" />
               <div className="flex gap-4 text-xs font-semibold text-[#0B1F35]">
                 <Link to="/privacy" tabIndex={mobileMenuOpen ? 0 : -1} onClick={() => setMobileMenuOpen(false)}>
