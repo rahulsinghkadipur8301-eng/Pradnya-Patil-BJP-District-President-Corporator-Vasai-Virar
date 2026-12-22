@@ -8,7 +8,7 @@ export const Contact: React.FC = () => {
   const {t} = useTranslation();
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-20 pb-16">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-20 pb-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-2 lg:pt-6">
         <Link
           to="/"

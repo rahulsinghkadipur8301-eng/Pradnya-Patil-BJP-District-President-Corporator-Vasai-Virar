@@ -6,11 +6,29 @@ import mr from "./locales/mr.json";
 
 const STORAGE_KEY = "pp_language";
 
+const normalizeLanguage = (lng?: string | null): "mr" | "en" | "hi" => {
+  if (lng === "mr" || lng === "en" || lng === "hi") return lng;
+  return "mr";
+};
+
+const applyDocumentLanguage = (lng: "mr" | "en" | "hi") => {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.lang = lng;
+  root.setAttribute("translate", "no");
+  root.classList.add("notranslate");
+  if (document.body) {
+    document.body.setAttribute("translate", "no");
+    document.body.classList.add("notranslate");
+  }
+};
+
 const getInitialLanguage = (): "mr" | "en" | "hi" => {
   if (typeof window !== "undefined") {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "mr" || saved === "en" || saved === "hi") {
-      return saved;
+    try {
+      return normalizeLanguage(localStorage.getItem(STORAGE_KEY));
+    } catch {
+      return "mr";
     }
   }
   return "mr";
@@ -26,22 +44,25 @@ void i18n.use(initReactI18next).init({
   },
   lng: initialLng,
   fallbackLng: "mr",
+  supportedLngs: ["mr", "hi", "en"],
+  load: "currentOnly",
   interpolation: {
     escapeValue: false,
   },
 });
 
-if (typeof document !== "undefined") {
-  document.documentElement.lang = initialLng;
-}
+applyDocumentLanguage(initialLng);
 
 i18n.on("languageChanged", (lng) => {
+  const safeLng = normalizeLanguage(lng);
   if (typeof window !== "undefined") {
-    localStorage.setItem(STORAGE_KEY, lng);
+    try {
+      localStorage.setItem(STORAGE_KEY, safeLng);
+    } catch {
+      // ignore storage quota
+    }
   }
-  if (typeof document !== "undefined") {
-    document.documentElement.lang = lng;
-  }
+  applyDocumentLanguage(safeLng);
 });
 
 export default i18n;

@@ -26,8 +26,8 @@ export const LeadershipSection: React.FC = () => {
       animationType="arch"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
-        {/* Left: Responsibilities & Governance */}
-        <div className="lg:col-span-6 space-y-6">
+        {/* Left: Responsibilities & Governance inside dark frosted glass */}
+        <div className="lg:col-span-6 glass-dark-card rounded-3xl p-6 sm:p-8 space-y-6">
           <SectionHeading
             number={t("sections.leadership.num")}
             category={t("sections.leadership.category")}

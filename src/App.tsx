@@ -5,6 +5,7 @@ import {InstallPrompt} from "./components/pwa/InstallPrompt";
 import {OfflineIndicator} from "./components/pwa/OfflineIndicator";
 import {UpdateNotification} from "./components/pwa/UpdateNotification";
 import {ErrorBoundary} from "./components/shared/ErrorBoundary";
+import {GlobalPhotoBackdrop} from "./components/shared/GlobalPhotoBackdrop";
 import {ImageViewer} from "./components/shared/ImageViewer";
 import {SettingsModal} from "./components/shared/SettingsModal";
 import {useDeviceLayout} from "./hooks/useDeviceLayout";
@@ -122,20 +123,24 @@ const ShellRouter: React.FC = () => {
 
   return (
     <div
+      translate="no"
       data-display-mode={isStandalone ? "standalone" : "browser"}
-      className="relative min-h-screen paper-texture selection:bg-[#F47B20] selection:text-white"
+      className="notranslate relative min-h-screen paper-texture selection:bg-[#F47B20] selection:text-white"
     >
+      <GlobalPhotoBackdrop />
       <ScrollCoordinator isMobile={isMobile} />
 
       <OfflineIndicator />
 
-      {mode === "mobile" ? (
-        <MobileAppShell>{routes}</MobileAppShell>
-      ) : mode === "tablet" ? (
-        <TabletShell>{routes}</TabletShell>
-      ) : (
-        <DesktopShell>{routes}</DesktopShell>
-      )}
+      <div className="relative z-10">
+        {mode === "mobile" ? (
+          <MobileAppShell>{routes}</MobileAppShell>
+        ) : mode === "tablet" ? (
+          <TabletShell>{routes}</TabletShell>
+        ) : (
+          <DesktopShell>{routes}</DesktopShell>
+        )}
+      </div>
 
       <ImageViewer />
       <SettingsModal />

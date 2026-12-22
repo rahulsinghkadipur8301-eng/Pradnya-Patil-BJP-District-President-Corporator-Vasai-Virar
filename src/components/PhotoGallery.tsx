@@ -48,13 +48,14 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
     <FullScreenSection
       sectionId="gallery"
       sectionNumber="10"
-      theme="champagne"
+      theme="ivory"
       desktopLayout="centered"
       animationType="stagger"
-      className={standalone ? "!min-h-0 !pt-4 !pb-12" : ""}
+      background="#FAF7F0"
+      className={`border-y border-[#B58A45]/25 ${standalone ? "!min-h-0 !pt-4 !pb-12" : ""}`}
     >
-      <div className="space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="space-y-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <SectionHeading
             number={t("sections.gallery.num")}
             category={t("sections.gallery.category")}
@@ -62,7 +63,7 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
           />
 
           {!perf.isMobile && (
-            <div className="inline-flex rounded-xl border border-[#B58A45]/35 bg-[#FCF9F2] p-1">
+            <div className="inline-flex rounded-xl border border-[#B58A45]/35 bg-white p-1 shadow-sm">
               <button
                 type="button"
                 onClick={() => setExhibitionMode(false)}
@@ -91,7 +92,11 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
         </div>
 
         {/* Filter Tabs */}
-        <div role="tablist" aria-label="Filter photo gallery" className="flex flex-wrap gap-2">
+        <div
+          role="tablist"
+          aria-label={t("sections.gallery.title")}
+          className="flex flex-wrap gap-2"
+        >
           {availableCats.map((cat) => {
             const active = category === cat.id;
             return (
@@ -106,8 +111,8 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
                 }}
                 className={`min-h-[44px] rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   active
-                    ? "border-[#0B1F35] bg-[#0B1F35] text-[#FCF9F2]"
-                    : "border-[#B58A45]/35 bg-[#FCF9F2] text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D]"
+                    ? "border-[#0B1F35] bg-[#0B1F35] text-[#FCF9F2] shadow-sm"
+                    : "border-[#B58A45]/35 bg-white text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D]"
                 }`}
               >
                 {t(cat.key)}
@@ -117,8 +122,7 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
         </div>
 
         {exhibitionMode && !perf.isMobile ? (
-          /* Interactive exhibition deck on desktop */
-          <div className="relative rounded-[22px] border border-[#B58A45]/35 bg-[#0B1F35] p-8 text-[#FCF9F2] overflow-hidden">
+          <div className="relative rounded-[22px] border border-[#B58A45]/40 bg-[#0B1F35] p-8 text-[#FCF9F2] shadow-lg overflow-hidden">
             <div className="flex items-center justify-between gap-4">
               <button
                 type="button"
@@ -138,7 +142,7 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
                       src={filtered[carouselIdx].src}
                       alt={filtered[carouselIdx].title[lang]}
                       aspectRatio="4 / 3"
-                      focalPoint="50% 25%"
+                      focalPoint="50% 22%"
                       maxNaturalWidth={filtered[carouselIdx].maxNaturalWidth}
                       enableLightbox
                       onOpenLightbox={() => openLightbox(filtered[carouselIdx].id)}
@@ -152,7 +156,7 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
                   <h3 className="font-display-mr text-2xl font-bold">
                     {filtered[carouselIdx]?.title[lang]}
                   </h3>
-                  <p className="text-sm text-[#FCF9F2]/85 leading-relaxed">
+                  <p className="text-sm text-[#FCF9F2]/90 leading-relaxed">
                     {filtered[carouselIdx]?.caption[lang]}
                   </p>
                   <button
@@ -176,21 +180,24 @@ export const PhotoGallery: React.FC<{limit?: number; standalone?: boolean}> = ({
             </div>
           </div>
         ) : (
-          /* Responsive 2 -> 3 -> 4 Column Grid */
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-            {displayed.map((photo, idx) => (
-              <div key={photo.id} className="space-y-2.5">
+          /* Clean crisp 2 -> 3 -> 4 Column Grid on solid ivory surface */
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {displayed.map((photo) => (
+              <div
+                key={photo.id}
+                className="flex flex-col rounded-[20px] border border-[#B58A45]/28 bg-white p-2 shadow-[0_6px_18px_rgba(11,31,53,0.06)]"
+              >
                 <CinematicImage
                   src={photo.src}
                   alt={photo.title[lang]}
-                  aspectRatio={idx % 3 === 0 ? "4 / 5" : "4 / 3"}
-                  focalPoint="50% 25%"
+                  aspectRatio="4 / 3"
+                  focalPoint="50% 20%"
                   maxNaturalWidth={photo.maxNaturalWidth}
-                  revealDirection={idx % 2 === 0 ? "up" : "down"}
+                  roundedCorners="rounded-[14px]"
                   enableLightbox
                   onOpenLightbox={() => openLightbox(photo.id)}
                 />
-                <p className="text-xs sm:text-sm font-semibold text-[#0B1F35] line-clamp-1">
+                <p className="mt-2 px-1 pb-1 text-xs sm:text-sm font-semibold text-[#0B1F35] line-clamp-2 leading-snug">
                   {photo.title[lang]}
                 </p>
               </div>

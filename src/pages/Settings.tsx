@@ -34,7 +34,7 @@ export const Settings: React.FC = () => {
     : null;
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-24 pb-16">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-24 pb-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-8 space-y-6">
         <Link
           to="/"
@@ -54,7 +54,7 @@ export const Settings: React.FC = () => {
         </header>
 
         {/* Language Selection */}
-        <section className="rounded-2xl border border-[#B89455]/30 bg-white p-5 space-y-3">
+        <section className="glass-card rounded-2xl p-5 space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#B89455]">
             {t("settings.languageLabel")}
           </h2>
@@ -69,7 +69,7 @@ export const Settings: React.FC = () => {
                   className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
                     active
                       ? "border-[#10243B] bg-[#10243B] text-[#FAF7F0]"
-                      : "border-[#B89455]/30 bg-[#FAF7F0] text-[#10243B]"
+                      : "glass-pill text-[#10243B]"
                   }`}
                 >
                   <span>{l.label}</span>
@@ -81,7 +81,7 @@ export const Settings: React.FC = () => {
         </section>
 
         {/* Animation Preferences */}
-        <section className="rounded-2xl border border-[#B89455]/30 bg-white p-5 flex items-center justify-between gap-4">
+        <section className="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-sm font-bold text-[#10243B]">
               <Sparkles className="h-4 w-4 text-[#F47B20]" />
@@ -107,7 +107,7 @@ export const Settings: React.FC = () => {
         </section>
 
         {/* Graphics Quality */}
-        <section className="rounded-2xl border border-[#B89455]/30 bg-white p-5 space-y-3">
+        <section className="glass-card rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#B89455]">
             <SlidersHorizontal className="h-3.5 w-3.5 text-[#F47B20]" />
             <span>{t("settings.qualityLabel")}</span>
@@ -123,7 +123,7 @@ export const Settings: React.FC = () => {
                   className={`flex min-h-[44px] items-center justify-between rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                     active
                       ? "border-[#10243B] bg-[#10243B] text-[#FAF7F0]"
-                      : "border-[#B89455]/30 bg-[#FAF7F0] text-[#10243B]"
+                      : "glass-pill text-[#10243B]"
                   }`}
                 >
                   <span>{t(q.key)}</span>
@@ -139,7 +139,7 @@ export const Settings: React.FC = () => {
         </section>
 
         {/* Install App */}
-        <section className="rounded-2xl border border-[#B89455]/30 bg-white p-5 space-y-3">
+        <section className="glass-card rounded-2xl p-5 space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#B89455]">
             {t("settings.installSection")}
           </h2>
@@ -158,7 +158,7 @@ export const Settings: React.FC = () => {
               <span>{t("pwa.installBtn")}</span>
             </button>
           ) : isIOS ? (
-            <div className="rounded-xl bg-[#FAF7F0] p-3 text-xs text-[#10243B] space-y-1">
+            <div className="glass-pill rounded-xl p-3 text-xs text-[#10243B] space-y-1">
               <p className="font-bold">{t("pwa.iosTitle")}</p>
               <p className="flex items-center gap-1.5">
                 <Share className="h-3.5 w-3.5 text-[#F47B20]" />
@@ -172,7 +172,7 @@ export const Settings: React.FC = () => {
         </section>
 
         {/* Privacy & App Info */}
-        <section className="rounded-2xl border border-[#B89455]/30 bg-[#F5F0E7] p-5 space-y-3">
+        <section className="glass-card rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 text-sm font-bold text-[#10243B]">
             <Info className="h-4 w-4 text-[#F47B20]" />
             <span>{t("settings.appInfoTitle")}</span>

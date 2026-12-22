@@ -38,7 +38,7 @@ export const MeetingsSection: React.FC = () => {
         {/* Asymmetric 65% / 35% editorial split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-10">
           {/* Primary 65% feature */}
-          <article className="lg:col-span-8 space-y-4">
+          <article className="lg:col-span-8 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
             <CinematicImage
               src={primary.image}
               alt={primary.title[lang]}
@@ -71,7 +71,7 @@ export const MeetingsSection: React.FC = () => {
 
           {/* Secondary 35% feature */}
           {secondary && (
-            <article className="lg:col-span-4 space-y-4 rounded-[20px] border border-[#B58A45]/30 bg-[#F5EBDC] p-5 shadow-[0_10px_28px_rgba(11,31,53,0.05)]">
+            <article className="lg:col-span-4 glass-card space-y-4 rounded-[20px] p-5">
               <CinematicImage
                 src={secondary.image}
                 alt={secondary.title[lang]}

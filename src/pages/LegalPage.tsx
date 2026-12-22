@@ -8,8 +8,8 @@ export const LegalPage: React.FC<{mode: "privacy" | "terms"}> = ({mode}) => {
   const isPrivacy = mode === "privacy";
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-28 pb-24">
-      <article className="mx-auto max-w-3xl px-5 sm:px-8 space-y-6">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-28 pb-24">
+      <article className="mx-auto max-w-3xl px-5 sm:px-8 space-y-6 glass-card rounded-3xl p-6 sm:p-10">
         <Link
           to="/"
           className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10243B] hover:text-[#F47B20]"

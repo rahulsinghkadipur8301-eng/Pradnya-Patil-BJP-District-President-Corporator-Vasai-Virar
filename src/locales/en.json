@@ -20,37 +20,51 @@
     "firstName": "PRADNYA",
     "lastName": "PATIL",
     "marathiName": "प्रज्ञा पाटील",
-    "draftNote": "Draft Designation · Pending Formal Verification",
+    "draftNote": "Pending Formal Verification",
     "primaryCta": "Explore My Journey",
     "secondaryCta": "Connect With Me",
-    "contactOfficeCta": "Contact Office",
+    "contactOfficeCta": "Public Office",
     "scrollIndicator": "Scroll to explore",
-    "skipIntro": "Skip Intro"
+    "skipIntro": "Skip Intro",
+    "rotatingLines": [
+      "Committed to citizen-first dialogue and ward progress",
+      "Dedicated public service for women, youth, and families",
+      "Building stronger civic coordination across Vasai–Virar"
+    ]
   },
   "sections": {
-    "hero": { "num": "01", "label": "Portrait", "title": "Pradnya Patil" },
-    "about": { "num": "02", "category": "Introduction", "title": "Beyond the Public Stage", "subtitle": "सार्वजनिक जीवनापलीकडे", "cta": "Read Full Biography" },
-    "leadership": { "num": "03", "category": "Governance", "title": "Leadership & Responsibilities", "subtitle": "नेतृत्व आणि जबाबदाऱ्या", "cta": "Explore Public Engagements" },
-    "audience": { "num": "04", "category": "Public Addresses", "title": "Public Addresses", "subtitle": "जाहीर संबोधन", "description": "Addressing citizens, community elders, and local delegates across Vasai–Virar assembly and ward halls.", "cta": "View Speeches & Events" },
-    "community": { "num": "05", "category": "Grassroots", "title": "Meeting Local Residents", "subtitle": "Meeting Local Residents", "womenCaption": "Direct dialogue with women's neighbourhood groups and residents.", "marketCaption": "Listening to shopkeepers, vendors, and commuters in local Vasai–Virar marketplaces." },
-    "journey": { "num": "06", "category": "Public Service", "title": "A Journey Through Public Life", "subtitle": "A Journey Through Public Life", "cta": "View Full Journey" },
-    "meetings": { "num": "07", "category": "Administration", "title": "Administrative Meetings and Civic Issues", "subtitle": "Administrative Meetings", "readMore": "Read More" },
-    "culture": { "num": "08", "category": "Heritage", "title": "Culture, Tradition and Participation", "subtitle": "Culture & Traditions", "description": "Honouring Maharashtra's devotional heritage, ceremonial lamp lighting, and community Ganeshotsav traditions across Vasai–Virar." },
-    "events": { "num": "09", "category": "Participation", "title": "Women and Community Programmes", "subtitle": "Events & Activities", "viewAll": "All Events & Details" },
-    "gallery": { "num": "10", "category": "Visual Archive", "title": "Interactive Photo Gallery", "subtitle": "छायाचित्र संग्रह", "masonryMode": "Masonry Grid", "exhibitionMode": "3D Exhibition", "openLightbox": "Open full view" },
+    "hero": { "num": "01", "label": "Introduction", "title": "Pradnya Patil" },
+    "about": { "num": "02", "category": "Introduction", "title": "About Pradnya Patil", "subtitle": "Public Life & Background", "cta": "Read Full Biography" },
+    "leadership": { "num": "03", "category": "Responsibilities", "title": "District Responsibilities", "subtitle": "Role as Municipal Corporator", "cta": "Explore Public Engagements" },
+    "audience": { "num": "04", "category": "Public Dialogue", "title": "Direct Citizen Dialogue", "subtitle": "Public Addresses", "description": "Addressing citizens, community elders, and local delegates across Vasai–Virar assembly and ward halls.", "cta": "View Speeches & Events" },
+    "community": { "num": "05", "category": "Grassroots", "title": "Ward Development Work", "subtitle": "Meeting Local Residents", "womenCaption": "Direct dialogue with women's neighbourhood groups and residents.", "marketCaption": "Listening to shopkeepers, vendors, and commuters in local Vasai–Virar marketplaces." },
+    "journey": { "num": "06", "category": "Public Service", "title": "Journey Through Public Life", "subtitle": "Public Service Milestones", "cta": "View Full Journey" },
+    "meetings": { "num": "07", "category": "Role as Corporator", "title": "Direction of Upcoming Work", "subtitle": "Administrative Meetings", "readMore": "Read More" },
+    "culture": { "num": "08", "category": "Heritage", "title": "Social & Welfare Initiatives", "subtitle": "Culture & Traditions", "description": "Honouring Maharashtra's devotional heritage, ceremonial lamp lighting, and community Ganeshotsav traditions across Vasai–Virar." },
+    "events": { "num": "09", "category": "Participation", "title": "Women & Child Welfare", "subtitle": "Events & Activities", "viewAll": "All Events & Details" },
+    "gallery": { "num": "10", "category": "Visual Archive", "title": "Photo Gallery", "subtitle": "Selected Photographic Archive", "masonryMode": "Grid View", "exhibitionMode": "Exhibition View", "openLightbox": "Open full view" },
     "social": {
       "num": "11",
       "category": "Digital Channels",
       "title": "Stay Connected",
-      "subtitle": "सोशल मीडियावर संपर्कात रहा",
+      "subtitle": "Official Social Profiles",
       "description": "Explore the latest updates, photographs and public engagements through official social media channels.",
       "instagramBtn": "View Instagram",
       "facebookBtn": "View Facebook",
       "previewLabel": "Illustrative Gallery Preview · Not a Live Feed",
-      "switchInstagram": "Instagram Preview",
-      "switchFacebook": "Facebook Preview"
+      "switchInstagram": "Instagram",
+      "switchFacebook": "Facebook",
+      "instagramName": "Instagram",
+      "facebookName": "Facebook",
+      "officialChannel": "Official Profile",
+      "photoAlts": [
+        "Dialogue with local women",
+        "Public address at podium",
+        "Ceremonial lamp lighting",
+        "Ganeshotsav participation"
+      ]
     },
-    "contact": { "num": "12", "category": "Public Desk", "title": "Your Questions and Suggestions", "subtitle": "Contact" }
+    "contact": { "num": "12", "category": "Public Office", "title": "Suggestions & Feedback", "subtitle": "Contact" }
   },
   "categories": {
     "all": "All",
@@ -63,11 +77,11 @@
   "contact": {
     "directionsBtn": "Open Google Maps",
     "regionalMapTitle": "Vasai–Virar Regional Overview",
-    "regionalMapSubtitle": "Select a locality to inspect verified geographic coordinates and regional context.",
+    "regionalMapSubtitle": "Select a locality below to pre-fill your area.",
     "listView": "Accessible List",
-    "map3dView": "3D Regional Map",
+    "map3dView": "Regional Map",
     "form": {
-      "heading": "Send an Office Message",
+      "heading": "Send a Message to the Office",
       "fullName": "Full Name",
       "contactInfo": "Phone Number or Email",
       "locality": "Locality (Vasai / Virar / Nalasopara / Naigaon)",
@@ -105,19 +119,19 @@
   },
   "settings": {
     "title": "Settings & Experience",
-    "qualityLabel": "3D Graphics Quality",
+    "qualityLabel": "Visual Quality Tier",
     "auto": "Auto",
     "ultra": "Ultra",
     "high": "High",
     "tablet": "Tablet",
     "mobile": "Mobile",
-    "lite": "Lite (No 3D)",
+    "lite": "Lite",
     "animationsLabel": "Smooth Motion & Transitions",
     "animationsDesc": "Toggle animated transitions across sections and screens.",
     "languageLabel": "Language",
     "installSection": "Application Installation",
     "appInfoTitle": "Application Information",
-    "appInfoBody": "Unified cross-platform PWA concept (Desktop, Tablet & Mobile App Shell) built for Pradnya Patil, Vasai–Virar."
+    "appInfoBody": "Unified digital portfolio and mobile app concept built for Pradnya Patil, Vasai–Virar."
   },
   "mobileApp": {
     "quickActions": "Quick Actions",
@@ -132,19 +146,23 @@
     "pinchHint": "Double-tap or pinch to zoom · Swipe to browse"
   },
   "officeLocation": {
-    "title": "Office Location",
-    "subtitle": "Exact pinned coordinates in Vasai–Virar, Maharashtra",
+    "title": "Public Contact Office",
+    "subtitle": "Vasai–Virar, Palghar District, Maharashtra",
+    "addressTitle": "Vasai–Virar City Municipal Corporation Area, Maharashtra",
+    "satelliteBadge": "Satellite Map View",
     "googleMaps": "Google Maps",
     "directions": "Get Directions",
     "copy": "Copy Location",
     "copied": "Copied!",
     "share": "Share Location",
-    "showMap": "Load Interactive Map",
+    "showMap": "Show Map",
     "hideMap": "Hide Map",
-    "coordinates": "Coordinates",
-    "previewNote": "For faster scrolling, the interactive map loads on demand when requested.",
-    "interactHint": "Tap to interact with map",
-    "lockScroll": "Resume page scrolling"
+    "interactHint": "Use the toggle below to pan and zoom inside the map",
+    "enableInteraction": "Enable Map Pan/Zoom",
+    "lockScroll": "Resume Page Scrolling",
+    "errorTitle": "Unable to load map right now",
+    "errorMessage": "Please check your connection or open the pinned location directly in Google Maps.",
+    "openMaps": "Open in Google Maps"
   },
   "homeCompact": {
     "aboutBody": "Rooted in Vasai–Virar, Maharashtra, Pradnya Patil's public work centres on direct citizen dialogue, disciplined administrative follow-through, and ward-level organisational coordination. Through women's outreach, local meetings, and cultural celebrations, she stays closely connected with residents across the region.",
@@ -154,12 +172,12 @@
     "viewFullGallery": "View Full Gallery",
     "featuredTitle": "Featured Activities",
     "galleryTitle": "Photo Gallery",
-    "contactTitle": "Contact & Office"
+    "contactTitle": "Contact & Public Office"
   },
   "footer": {
     "quickLinks": "Quick Links",
     "socialTitle": "Official Social Profiles",
-    "socialNote": "Only verified Instagram and Facebook links are active. YouTube and X will be linked only if official handles are published.",
+    "socialNote": "Only verified Instagram and Facebook links are active.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "backToTop": "Back to Top",
@@ -168,6 +186,8 @@
   "lightbox": {
     "previous": "Previous photograph",
     "next": "Next photograph",
-    "close": "Close viewer"
+    "close": "Close viewer",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   }
 }

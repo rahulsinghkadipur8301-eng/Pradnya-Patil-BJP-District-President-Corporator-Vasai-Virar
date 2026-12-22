@@ -17,24 +17,25 @@ import {SectionHeading} from "./shared/SectionHeading";
 
 const DRAFT_KEY = "pp_contact_draft";
 
-const DEFAULT_FORM: ContactFormInput = {
-  fullName: "",
-  contactInfo: "",
-  locality: "Vasai",
-  subject: "",
-  message: "",
-  consent: false,
-};
+const getDefaultLocality = (lang: LanguageCode) => (lang === "en" ? "Vasai" : "वसई");
 
-function loadDraft(): ContactFormInput {
-  if (typeof window === "undefined") return DEFAULT_FORM;
+function loadDraft(lang: LanguageCode): ContactFormInput {
+  const base: ContactFormInput = {
+    fullName: "",
+    contactInfo: "",
+    locality: getDefaultLocality(lang),
+    subject: "",
+    message: "",
+    consent: false,
+  };
+  if (typeof window === "undefined") return base;
   try {
     const raw = window.sessionStorage.getItem(DRAFT_KEY);
-    if (!raw) return DEFAULT_FORM;
+    if (!raw) return base;
     const parsed = JSON.parse(raw) as Partial<ContactFormInput>;
-    return {...DEFAULT_FORM, ...parsed};
+    return {...base, ...parsed, locality: parsed.locality || base.locality};
   } catch {
-    return DEFAULT_FORM;
+    return base;
   }
 }
 
@@ -43,9 +44,17 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
   const lang = (i18n.language as LanguageCode) || "mr";
   const isOnline = useNetworkStatus();
 
-  const [form, setForm] = useState<ContactFormInput>(loadDraft);
+  const [form, setForm] = useState<ContactFormInput>(() => loadDraft(lang));
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
+
+  useEffect(() => {
+    setForm((prev) => {
+      if (prev.locality === "Vasai" && lang !== "en") return {...prev, locality: "वसई"};
+      if (prev.locality === "वसई" && lang === "en") return {...prev, locality: "Vasai"};
+      return prev;
+    });
+  }, [lang]);
 
   useEffect(() => {
     try {
@@ -75,25 +84,25 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
       animationType="editorial"
       className={standalone ? "!min-h-0 !pt-4 !pb-12" : ""}
     >
-      <div className="space-y-10">
+      <div className="space-y-8">
         <SectionHeading
           number={t("sections.contact.num")}
           category={t("sections.contact.category")}
           title={t("sections.contact.title")}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-7 lg:gap-10">
           {/* Left: Portrait + Verified Regional Context & Honest Placeholder Notice */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5">
             <CinematicImage
               src={images.smilingPortrait}
-              alt="Smiling portrait of Pradnya Patil"
+              alt={lang === "en" ? "Portrait of Pradnya Patil" : "प्रज्ञा पाटील"}
               aspectRatio="4 / 5"
               focalPoint="50% 20%"
               revealDirection="left"
             />
 
-            <div className="rounded-[20px] border border-[#B58A45]/35 bg-[#FCF9F2] p-5 space-y-3 text-sm text-[#0B1F35] shadow-sm">
+            <div className="glass-card-strong rounded-[20px] p-5 space-y-3 text-sm text-[#0B1F35]">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[#C95013] mt-0.5" />
                 <div>
@@ -121,7 +130,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[20px] border border-[#B58A45]/35 bg-[#FCF9F2] p-5 sm:p-7 shadow-[0_18px_45px_rgba(11,31,53,0.1)] space-y-4"
+              className="glass-card-strong rounded-[22px] p-5 sm:p-7 space-y-4"
             >
               <h3 className="type-subheading font-display-mr text-[#0B1F35] !text-2xl">
                 {t("contact.form.heading")}
@@ -141,7 +150,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                 <div>
                   <label
                     htmlFor="contact-fullname"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#10243B] mb-1.5"
+                    className="block text-xs font-bold text-[#0B1F35] mb-1.5"
                   >
                     {t("contact.form.fullName")}
                   </label>
@@ -150,7 +159,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                     type="text"
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({...f, fullName: e.target.value}))}
-                    className="w-full min-h-[44px] rounded-xl border border-[#B89455]/40 bg-white px-3.5 py-2 text-sm text-[#10243B]"
+                    className="glass-input w-full min-h-[44px] rounded-xl px-3.5 py-2 text-sm text-[#10243B]"
                   />
                   {errors.fullName && (
                     <p className="mt-1 text-xs font-medium text-[#B91C1C]">{errors.fullName}</p>
@@ -160,7 +169,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                 <div>
                   <label
                     htmlFor="contact-info"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#10243B] mb-1.5"
+                    className="block text-xs font-bold text-[#0B1F35] mb-1.5"
                   >
                     {t("contact.form.contactInfo")}
                   </label>
@@ -169,7 +178,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                     type="text"
                     value={form.contactInfo}
                     onChange={(e) => setForm((f) => ({...f, contactInfo: e.target.value}))}
-                    className="w-full min-h-[44px] rounded-xl border border-[#B89455]/40 bg-white px-3.5 py-2 text-sm text-[#10243B]"
+                    className="glass-input w-full min-h-[44px] rounded-xl px-3.5 py-2 text-sm text-[#10243B]"
                   />
                   {errors.contactInfo && (
                     <p className="mt-1 text-xs font-medium text-[#B91C1C]">{errors.contactInfo}</p>
@@ -181,7 +190,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                 <div>
                   <label
                     htmlFor="contact-locality"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#10243B] mb-1.5"
+                    className="block text-xs font-bold text-[#0B1F35] mb-1.5"
                   >
                     {t("contact.form.locality")}
                   </label>
@@ -190,7 +199,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                     type="text"
                     value={form.locality}
                     onChange={(e) => setForm((f) => ({...f, locality: e.target.value}))}
-                    className="w-full min-h-[44px] rounded-xl border border-[#B89455]/40 bg-white px-3.5 py-2 text-sm text-[#10243B]"
+                    className="glass-input w-full min-h-[44px] rounded-xl px-3.5 py-2 text-sm text-[#10243B]"
                   />
                   {errors.locality && (
                     <p className="mt-1 text-xs font-medium text-[#B91C1C]">{errors.locality}</p>
@@ -200,7 +209,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#10243B] mb-1.5"
+                    className="block text-xs font-bold text-[#0B1F35] mb-1.5"
                   >
                     {t("contact.form.subject")}
                   </label>
@@ -209,7 +218,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                     type="text"
                     value={form.subject}
                     onChange={(e) => setForm((f) => ({...f, subject: e.target.value}))}
-                    className="w-full min-h-[44px] rounded-xl border border-[#B89455]/40 bg-white px-3.5 py-2 text-sm text-[#10243B]"
+                    className="glass-input w-full min-h-[44px] rounded-xl px-3.5 py-2 text-sm text-[#10243B]"
                   />
                   {errors.subject && (
                     <p className="mt-1 text-xs font-medium text-[#B91C1C]">{errors.subject}</p>
@@ -220,7 +229,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#10243B] mb-1.5"
+                  className="block text-xs font-bold text-[#0B1F35] mb-1.5"
                 >
                   {t("contact.form.message")}
                 </label>
@@ -229,7 +238,7 @@ export const ContactSection: React.FC<{standalone?: boolean}> = ({standalone = f
                   rows={4}
                   value={form.message}
                   onChange={(e) => setForm((f) => ({...f, message: e.target.value}))}
-                  className="w-full rounded-xl border border-[#B89455]/40 bg-white px-3.5 py-2.5 text-sm text-[#10243B]"
+                  className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-[#10243B]"
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs font-medium text-[#B91C1C]">{errors.message}</p>

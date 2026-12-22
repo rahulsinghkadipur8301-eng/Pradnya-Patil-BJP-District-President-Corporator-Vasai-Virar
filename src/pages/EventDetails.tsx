@@ -15,7 +15,7 @@ export const EventDetails: React.FC = () => {
 
   if (!event) {
     return (
-      <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-28 pb-24 px-6 text-center">
+      <main className="relative z-10 min-h-screen glass-page-veil pt-28 pb-24 px-6 text-center">
         <h1 className="font-display-en text-3xl font-bold text-[#10243B]">
           {t("sections.events.title")}
         </h1>
@@ -32,7 +32,7 @@ export const EventDetails: React.FC = () => {
   }
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-24 pb-20">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-24 pb-20">
       <article className="mx-auto max-w-4xl px-4 sm:px-8 space-y-6">
         <Link
           to="/updates"
@@ -77,7 +77,7 @@ export const EventDetails: React.FC = () => {
           />
         )}
 
-        <div className="space-y-4 text-base leading-relaxed text-[#242424]">
+        <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-base leading-relaxed text-[#242424]">
           <p className="font-semibold text-[#10243B]">{event.summary[lang]}</p>
           <p className="text-[#4A5568]">{event.details[lang]}</p>
         </div>

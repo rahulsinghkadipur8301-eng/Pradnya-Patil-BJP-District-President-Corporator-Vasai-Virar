@@ -129,8 +129,8 @@ export const JourneyTimeline: React.FC = () => {
                   </div>
 
                   <div
-                    className={`lg:col-span-6 ${
-                      isLeft ? "lg:order-2 lg:pl-6" : "lg:order-1 lg:pr-6 lg:text-right"
+                    className={`lg:col-span-6 glass-card rounded-3xl p-5 sm:p-7 ${
+                      isLeft ? "lg:order-2" : "lg:order-1 lg:text-right"
                     } space-y-2.5`}
                   >
                     <p className="type-label text-[#B0430D]">

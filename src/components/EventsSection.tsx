@@ -75,10 +75,10 @@ export const EventsSection: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[44px] rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   active
-                    ? "border-[#0B1F35] bg-[#0B1F35] text-[#FCF9F2]"
-                    : "border-[#B58A45]/35 bg-[#FCF9F2] text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D]"
+                    ? "border border-[#0B1F35] bg-[#0B1F35] text-[#FCF9F2]"
+                    : "glass-pill text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D]"
                 }`}
               >
                 {t(cat.labelKey)}
@@ -92,7 +92,7 @@ export const EventsSection: React.FC = () => {
           {visibleEvents.map((ev, idx) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-[18px] border border-[#B58A45]/30 bg-white p-5 shadow-[0_12px_32px_rgba(11,31,53,0.06)] transition-transform duration-300 hover:-translate-y-1"
+              className="glass-card flex flex-col justify-between rounded-[20px] p-5 transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="space-y-4">
                 <CinematicImage

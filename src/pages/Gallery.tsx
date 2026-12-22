@@ -8,7 +8,7 @@ export const Gallery: React.FC = () => {
   const {t} = useTranslation();
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#F5F0E7]/95 pt-6 lg:pt-20 pb-20">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-20 pb-20">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-2 lg:pt-6">
         <Link
           to="/"

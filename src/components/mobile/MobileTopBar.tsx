@@ -39,10 +39,8 @@ export const MobileTopBar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 left-0 right-0 z-40 pt-safe transition-all duration-300 backdrop-blur-xl border-b ${
-        scrolled
-          ? "bg-[#FCF9F2]/94 border-[#B58A45]/35 shadow-[0_8px_24px_rgba(11,31,53,0.09)]"
-          : "bg-[#FCF9F2]/88 border-[#B58A45]/20"
+      className={`sticky top-0 left-0 right-0 z-40 pt-safe glass-nav transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_10px_28px_rgba(11,31,53,0.12)]" : ""
       }`}
     >
       <ScrollProgress />
@@ -52,7 +50,7 @@ export const MobileTopBar: React.FC = () => {
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-[#B58A45]/35 p-1 shadow-[0_2px_8px_rgba(11,31,53,0.08)]">
             <img
               src="/bjp-logo.svg"
-              alt="Bharatiya Janata Party logo"
+              alt={isEn ? "Bharatiya Janata Party logo" : "भारतीय जनता पार्टी चिन्ह"}
               className="h-full w-full object-contain"
             />
           </span>
@@ -72,7 +70,7 @@ export const MobileTopBar: React.FC = () => {
           <Link
             to="/settings"
             aria-label={t("settings.title")}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B58A45]/30 bg-white text-[#0B1F35] active:scale-95 transition-transform"
+            className="glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#0B1F35] active:scale-95 transition-transform"
           >
             <Settings className="h-4 w-4" />
           </Link>
@@ -82,7 +80,7 @@ export const MobileTopBar: React.FC = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? t("nav.close") : t("nav.menu")}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B58A45]/35 bg-white text-[#0B1F35] active:scale-95 transition-transform"
+            className="glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#0B1F35] active:scale-95 transition-transform"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -92,7 +90,7 @@ export const MobileTopBar: React.FC = () => {
       {/* Pure-CSS animated App Drawer Menu (zero extra animation engine dependency) */}
       <div className="mobile-drawer-panel" data-open={mobileMenuOpen ? "true" : "false"} aria-hidden={!mobileMenuOpen}>
         <div className="mobile-drawer-inner">
-          <div className="border-t border-[#B58A45]/25 bg-[#FCF9F2] px-4 py-4 shadow-xl">
+          <div className="border-t border-[#B58A45]/25 glass-card-strong px-4 py-4">
             <p className="type-label !text-[11px] text-[#856125] mb-3">
               {t("conceptBanner")}
             </p>

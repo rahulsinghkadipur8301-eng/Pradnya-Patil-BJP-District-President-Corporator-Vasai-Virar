@@ -12,7 +12,7 @@ export const About: React.FC = () => {
   const lang = (i18n.language as LanguageCode) || "en";
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-24 pb-24">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-24 pb-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-8 space-y-8 lg:space-y-10">
         <Link
           to="/"

@@ -16,10 +16,10 @@ export interface FullScreenSectionProps {
 }
 
 const themeClasses: Record<NonNullable<FullScreenSectionProps["theme"]>, string> = {
-  ivory: "bg-[#FCF9F2] text-[#263443]",
-  champagne: "bg-[#F5EBDC] text-[#263443]",
-  navy: "bg-[#0B1F35] text-[#FCF9F2]",
-  sunset: "bg-gradient-to-b from-[#FCF9F2] via-[#F5EBDC] to-[#0B1F35] text-[#263443]",
+  ivory: "glass-section-ivory text-[#263443]",
+  champagne: "glass-section-champagne text-[#263443]",
+  navy: "glass-section-navy text-[#FCF9F2]",
+  sunset: "glass-section-sunset text-[#263443]",
 };
 
 const INTRINSIC_HEIGHT_MAP: Record<string, string> = {
@@ -67,7 +67,7 @@ export const FullScreenSection: React.FC<FullScreenSectionProps> = ({
           setRevealed(true);
         }
       },
-      {threshold: 0.08, rootMargin: "120px 0px -20px 0px"}
+      {threshold: [0.05, 0.25], rootMargin: "-18% 0px -38% 0px"}
     );
     activeObserver.observe(el);
     return () => activeObserver.disconnect();
@@ -91,7 +91,7 @@ export const FullScreenSection: React.FC<FullScreenSectionProps> = ({
       }}
       className={`fullscreen-section fullscreen-section-mobile ${
         sectionId !== "hero" ? "cv-section" : ""
-      } flex flex-col justify-center px-4 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24 lg:min-h-[82dvh] ${
+      } flex flex-col justify-center px-4 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20 ${
         themeClasses[theme]
       } ${className}`}
     >

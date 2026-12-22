@@ -23,7 +23,7 @@ export const InstallPrompt: React.FC = () => {
   return (
     <aside
       aria-label={t("pwa.installTitle")}
-      className="fixed bottom-20 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 sm:w-[360px] rounded-2xl border border-[#B89455]/45 bg-[#FAF7F0] p-4 text-[#10243B] shadow-[0_20px_50px_rgba(16,36,59,0.2)]"
+      className="fixed bottom-20 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 sm:w-[360px] glass-card-strong rounded-2xl p-4 text-[#10243B]"
     >
       <div className="flex items-start gap-3">
         <img

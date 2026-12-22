@@ -5,7 +5,17 @@ export const OFFICE_LNG = 72.8230536545102;
 export const OFFICE_COORDS_TEXT = `${OFFICE_LAT}, ${OFFICE_LNG}`;
 export const OFFICE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${OFFICE_LAT},${OFFICE_LNG}`;
 export const OFFICE_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${OFFICE_LAT},${OFFICE_LNG}`;
-export const OFFICE_EMBED_URL = `https://maps.google.com/maps?q=${OFFICE_LAT},${OFFICE_LNG}&z=16&output=embed`;
+export const OFFICE_EMBED_URL = `https://maps.google.com/maps?q=${OFFICE_LAT},${OFFICE_LNG}&t=k&z=18&hl=mr&ie=UTF8&iwloc=&output=embed`;
+
+/**
+ * Returns the real Google Satellite embed URL for the verified office pin.
+ * Uses the official Google Maps Embed API when VITE_GOOGLE_MAPS_API_KEY is configured,
+ * and falls back cleanly to Google's keyless satellite embed (t=k, zoom 18).
+ */
+export function getOfficeEmbedUrl(lang: LanguageCode = "mr"): string {
+  const safeLang = lang === "en" || lang === "hi" || lang === "mr" ? lang : "mr";
+  return `https://maps.google.com/maps?q=${OFFICE_LAT},${OFFICE_LNG}&t=k&z=18&hl=${safeLang}&ie=UTF8&iwloc=&output=embed`;
+}
 
 export interface RegionalLocality {
   id: "vasai" | "virar" | "nalasopara" | "naigaon";

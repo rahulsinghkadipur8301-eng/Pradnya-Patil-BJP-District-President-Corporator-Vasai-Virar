@@ -31,6 +31,8 @@
 
 html {
   scroll-behavior: auto;
+  scroll-padding-top: 72px;
+  scroll-padding-bottom: 92px;
   background-color: var(--royal-ivory);
   color: var(--deep-charcoal);
   overflow-x: clip;
@@ -48,28 +50,175 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Light editorial surface */
+/* Light base surface (transparent above the fixed global photo wall) */
 .paper-texture {
-  background-color: var(--royal-ivory);
+  background-color: transparent;
+}
+
+/* ==================================================
+   GLOBAL FIXED PHOTO WALL (VIVID HERO -> CALM REST)
+   ================================================== */
+.global-photo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --wall-opacity: 1;
+  --wall-veil-opacity: 0;
+  --wall-shift-y: 0px;
+  background: linear-gradient(148deg, #FCF9F2 0%, #F7EFE1 52%, #EDE0CA 100%);
+}
+
+.global-photo-backdrop-wall {
+  position: absolute;
+  inset: -4% 0;
+  opacity: var(--wall-opacity);
+  transform: translate3d(0, var(--wall-shift-y), 0);
+  will-change: opacity, transform;
+}
+
+.global-photo-backdrop-veil {
+  position: absolute;
+  inset: 0;
+  opacity: var(--wall-veil-opacity);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 35%, rgba(252, 249, 242, 0.88) 0%, rgba(245, 235, 220, 0.96) 100%);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ==================================================
+   EDITORIAL SURFACE SYSTEM (CRISP SEPARATION, FAST SCROLL)
+   ================================================== */
+.glass-section-ivory {
+  background: rgba(252, 249, 242, 0.72);
+  border-top: 1px solid rgba(181, 138, 69, 0.22);
+}
+
+.glass-section-champagne {
+  background: rgba(245, 235, 220, 0.78);
+  border-top: 1px solid rgba(181, 138, 69, 0.26);
+}
+
+.glass-section-navy {
+  background: linear-gradient(155deg, rgba(11, 31, 53, 0.86) 0%, rgba(7, 21, 37, 0.92) 100%);
+  border-top: 1px solid rgba(181, 138, 69, 0.34);
+}
+
+.glass-section-sunset {
+  background: linear-gradient(
+    180deg,
+    rgba(252, 249, 242, 0.80) 0%,
+    rgba(245, 235, 220, 0.86) 62%,
+    rgba(232, 216, 194, 0.90) 100%
+  );
+  border-top: 1px solid rgba(181, 138, 69, 0.24);
+}
+
+.glass-page-veil {
+  background: rgba(252, 249, 242, 0.76);
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.92) 0%,
+    rgba(252, 249, 242, 0.86) 100%
+  );
+  border: 1px solid rgba(181, 138, 69, 0.24);
+  box-shadow:
+    0 10px 28px rgba(11, 31, 53, 0.07),
+    0 1px 0 rgba(181, 138, 69, 0.16);
+}
+
+.glass-card-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.94) 0%,
+    rgba(252, 249, 242, 0.90) 100%
+  );
+  border: 1px solid rgba(181, 138, 69, 0.36);
+  box-shadow:
+    0 12px 30px rgba(11, 31, 53, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+.glass-dark-card {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 40, 68, 0.88) 0%,
+    rgba(7, 21, 37, 0.94) 100%
+  );
+  border: 1px solid rgba(226, 194, 133, 0.36);
+  box-shadow:
+    0 14px 34px rgba(7, 21, 37, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-nav {
+  background: rgba(252, 249, 242, 0.86);
+  -webkit-backdrop-filter: blur(10px) saturate(118%);
+  backdrop-filter: blur(10px) saturate(118%);
+  border-bottom: 1px solid rgba(181, 138, 69, 0.28);
+  box-shadow:
+    0 6px 22px rgba(11, 31, 53, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.glass-bottom-nav {
+  background: rgba(252, 249, 242, 0.90);
+  -webkit-backdrop-filter: blur(10px) saturate(118%);
+  backdrop-filter: blur(10px) saturate(118%);
+  border: 1px solid rgba(181, 138, 69, 0.38);
+  box-shadow:
+    0 12px 30px rgba(11, 31, 53, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.glass-pill {
+  background: rgba(255, 252, 246, 0.90);
+  border: 1px solid rgba(181, 138, 69, 0.34);
+  box-shadow: 0 3px 10px rgba(11, 31, 53, 0.05);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(181, 138, 69, 0.42);
+  box-shadow: inset 0 1px 2px rgba(11, 31, 53, 0.04);
+}
+
+.glass-input:focus {
+  background: #FFFFFF;
+  border-color: var(--burnt-saffron);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 80, 19, 0.14);
+}
+
+.glass-footer-dark {
+  background: linear-gradient(180deg, rgba(7, 21, 37, 0.92) 0%, rgba(7, 21, 37, 0.98) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  backdrop-filter: blur(10px) saturate(115%);
+  border-top: 1px solid rgba(181, 138, 69, 0.36);
 }
 
 /* Fullscreen section helper */
 .fullscreen-section {
   width: 100%;
   box-sizing: border-box;
-  scroll-margin-top: 68px;
+  scroll-margin-top: 72px;
   position: relative;
 }
 
 /* ==================================================
-   HERO SLIDE CINEMATIC BACKGROUND (VISIBLE & SOFTLY FADED)
+   HERO SLIDE CINEMATIC BACKGROUND (VISIBLE & FULL-PAGE)
    ================================================== */
 #hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  --hero-bg-opacity: 0.50;
-  background: linear-gradient(148deg, #FCF9F2 18%, #F8F0E2 68%, #EFE2CC 100%);
+  --hero-bg-opacity: 0.78;
+  background: transparent;
 }
 
 /* Parallax outer wrapper kept separate from CSS sliding columns */
@@ -85,32 +234,12 @@ body {
 .hero-photo-background {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   display: flex;
   overflow: hidden;
-  opacity: var(--hero-bg-opacity);
+  opacity: 1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.94) 18%,
-    rgba(0, 0, 0, 0.84) 36%,
-    rgba(0, 0, 0, 0.70) 56%,
-    rgba(0, 0, 0, 0.48) 74%,
-    rgba(0, 0, 0, 0.24) 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.94) 18%,
-    rgba(0, 0, 0, 0.84) 36%,
-    rgba(0, 0, 0, 0.70) 56%,
-    rgba(0, 0, 0, 0.48) 74%,
-    rgba(0, 0, 0, 0.24) 88%,
-    transparent 100%
-  );
-  animation: heroBgReveal 650ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroBgReveal 650ms 80ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes heroBgReveal {
@@ -118,7 +247,7 @@ body {
     opacity: 0;
   }
   to {
-    opacity: var(--hero-bg-opacity);
+    opacity: 1;
   }
 }
 
@@ -143,7 +272,7 @@ body {
   }
 }
 
-/* Balanced ivory radial glow behind typography so photo wall remains clearly visible */
+/* Keep homepage mosaic fully visible across desktop hero */
 #hero::before {
   display: block;
   content: "";
@@ -152,36 +281,20 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 48% 58% at 18% 44%, rgba(252, 249, 242, 0.72), rgba(252, 249, 242, 0.28) 62%, transparent 94%),
-    radial-gradient(ellipse 34% 48% at 76% 64%, rgba(245, 235, 220, 0.38), transparent 82%),
-    linear-gradient(0deg, #F5EBDC 0%, rgba(252, 249, 242, 0.32) 12%, transparent 26%);
+    linear-gradient(0deg, rgba(252, 249, 242, 0.14) 0%, transparent 14%);
 }
 
 .hero-text-halo {
   text-shadow:
-    0 2px 18px rgba(252, 249, 242, 0.92),
-    0 0 36px rgba(252, 249, 242, 0.75);
+    0 2px 14px rgba(252, 249, 242, 0.96),
+    0 0 32px rgba(252, 249, 242, 0.86),
+    0 0 48px rgba(252, 249, 242, 0.65);
 }
 
-/* Subtle warm ambient light sweep (0.20s - 0.90s entry) */
+/* Remove harsh white sheen sweep so 3D lettering stays deep navy and burnished gold */
 #hero::after {
-  display: block;
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  inset: -10%;
-  background: linear-gradient(
-    117deg,
-    transparent 34%,
-    rgba(255, 247, 217, 0.26) 46%,
-    rgba(255, 254, 249, 0.42) 49%,
-    rgba(245, 235, 220, 0.22) 53%,
-    transparent 62%
-  );
-  animation:
-    heroLightIn 700ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards,
-    daylight 16s ease-in-out 900ms infinite alternate;
+  display: none;
+  content: none;
 }
 
 @keyframes heroLightIn {
@@ -219,73 +332,66 @@ body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 50%,
-    rgba(0, 0, 0, 0.85) 60%,
-    rgba(0, 0, 0, 0.75) 68%,
-    rgba(0, 0, 0, 0.65) 76%,
-    rgba(0, 0, 0, 0.55) 84%,
-    rgba(0, 0, 0, 0.45) 92%,
-    rgba(0, 0, 0, 0.35) 100%
+    #000 78%,
+    rgba(0, 0, 0, 0.88) 88%,
+    rgba(0, 0, 0, 0.62) 96%,
+    rgba(0, 0, 0, 0.40) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 50%,
-    rgba(0, 0, 0, 0.85) 60%,
-    rgba(0, 0, 0, 0.75) 68%,
-    rgba(0, 0, 0, 0.65) 76%,
-    rgba(0, 0, 0, 0.55) 84%,
-    rgba(0, 0, 0, 0.45) 92%,
-    rgba(0, 0, 0, 0.35) 100%
+    #000 82%,
+    rgba(0, 0, 0, 0.90) 90%,
+    rgba(0, 0, 0, 0.65) 97%,
+    rgba(0, 0, 0, 0.42) 100%
   );
-  filter: drop-shadow(8px 6px 14px rgba(11, 31, 53, 0.08));
-  animation: portraitFadeIn 700ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: portraitFadeIn 550ms 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes portraitFadeIn {
   from {
-    opacity: 0;
+    opacity: 0.92;
   }
   to {
     opacity: 1;
   }
 }
 
-/* Soft ivory edge seam veil directly beneath portrait */
+/* Soft ivory glass seam fade directly beneath desktop portrait */
 .hero-portrait-seam {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18%;
+  height: 10%;
   pointer-events: none;
   z-index: 12;
-  background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.55) 65%, #F5EBDC 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.42) 100%);
 }
 
 /* ==================================================
-   HERO OPENING SEQUENCE (NON-BLOCKING ~1.65s)
+   HERO OPENING SEQUENCE (NON-BLOCKING ~1.2s)
    ================================================== */
 .hero-seq-first {
-  animation: heroTitleIn 700ms 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroTitleIn 520ms 100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .hero-seq-last {
-  animation: heroTitleIn 700ms 550ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroTitleIn 520ms 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .hero-seq-mr {
-  animation: heroTextIn 600ms 750ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroTextIn 480ms 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .hero-seq-role {
-  animation: heroTextIn 600ms 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroTextIn 480ms 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .hero-seq-cta {
-  animation: heroTextIn 550ms 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroTextIn 460ms 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes heroTitleIn {
   from {
-    transform: translate3d(0, 14px, 0);
-    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    opacity: 0.85;
   }
   to {
     transform: none;
@@ -295,8 +401,8 @@ body {
 
 @keyframes heroTextIn {
   from {
-    transform: translate3d(0, 10px, 0);
-    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    opacity: 0.85;
   }
   to {
     transform: none;
@@ -318,7 +424,7 @@ body {
   height: 2px;
   background: linear-gradient(90deg, var(--antique-gold), var(--burnt-saffron));
   transform-origin: left;
-  animation: underline 750ms 950ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: underline 650ms 580ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes underline {
@@ -330,49 +436,57 @@ body {
   }
 }
 
+/* Metallic tapering gold rules for centered mobile hero */
+.hero-gold-wing-left,
+.hero-gold-wing-right {
+  flex: 1 1 auto;
+  height: 2px;
+  max-width: 72px;
+  border-radius: 999px;
+}
+
+.hero-gold-wing-left {
+  background: linear-gradient(90deg, rgba(212, 155, 42, 0) 0%, #C98B1E 55%, #F0C45E 100%);
+}
+
+.hero-gold-wing-right {
+  background: linear-gradient(270deg, rgba(212, 155, 42, 0) 0%, #C98B1E 55%, #F0C45E 100%);
+}
+
+.hero-designation-divider {
+  display: block;
+  width: min(88%, 312px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(201, 139, 30, 0) 0%, #C98B1E 18%, #EFC25C 50%, #C98B1E 82%, rgba(201, 139, 30, 0) 100%);
+  box-shadow: 0 1px 6px rgba(252, 249, 242, 0.72);
+}
+
 @media (max-width: 850px) {
   #hero {
-    --hero-bg-opacity: 0.72;
+    --hero-bg-opacity: 0.93;
   }
   .mobile-hero-section {
-    min-height: calc(100dvh - 60px);
-    padding-top: 8px;
-    padding-bottom: max(82px, calc(74px + env(safe-area-inset-bottom, 0px)));
-  }
-  #back,
-  .hero-photo-background {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 1) 68%,
-      rgba(0, 0, 0, 0.85) 82%,
-      rgba(0, 0, 0, 0.48) 93%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 1) 68%,
-      rgba(0, 0, 0, 0.85) 82%,
-      rgba(0, 0, 0, 0.48) 93%,
-      transparent 100%
-    );
+    min-height: calc(100svh - 60px);
+    padding-top: 12px;
+    padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom, 0px)));
   }
   .mobile-hero-name {
-    font-size: clamp(34px, 10.2vw, 44px);
-    line-height: 0.91;
+    font-size: clamp(32px, 10vw, 42px);
+    line-height: 0.94;
     letter-spacing: -0.015em;
   }
   .hero-text-halo {
     text-shadow:
-      0 1px 10px rgba(252, 249, 242, 0.96),
-      0 0 26px rgba(252, 249, 242, 0.92),
-      0 0 42px rgba(252, 249, 242, 0.72);
+      0 1px 4px rgba(252, 249, 242, 0.96),
+      0 0 14px rgba(252, 249, 242, 0.94),
+      0 0 28px rgba(252, 249, 242, 0.85),
+      0 0 42px rgba(252, 249, 242, 0.62);
   }
   #portrait.mobile-hero-portrait,
   .mobile-hero-portrait {
-    height: clamp(325px, calc(100dvh - 364px), 530px);
-    max-height: calc(100dvh - 344px);
+    height: clamp(340px, calc(100svh - 340px), 520px);
+    max-height: calc(100svh - 320px);
     width: auto;
     max-width: none;
     object-fit: contain;
@@ -381,37 +495,31 @@ body {
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 86%,
-      rgba(0, 0, 0, 0.82) 94%,
+      #000 88%,
+      rgba(0, 0, 0, 0.86) 95%,
       rgba(0, 0, 0, 0.45) 100%
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 86%,
-      rgba(0, 0, 0, 0.82) 94%,
+      #000 88%,
+      rgba(0, 0, 0, 0.86) 95%,
       rgba(0, 0, 0, 0.45) 100%
     );
   }
   #hero::before {
     background:
-      radial-gradient(ellipse 88% 34% at 28% 12%, rgba(252, 249, 242, 0.56), rgba(252, 249, 242, 0.14) 68%, transparent 100%),
       linear-gradient(
         180deg,
-        rgba(252, 249, 242, 0.24) 0%,
-        rgba(252, 249, 242, 0.06) 44%,
-        rgba(245, 235, 220, 0.05) 78%,
-        rgba(245, 235, 220, 0.46) 94%,
-        #F5EBDC 100%
+        rgba(252, 249, 242, 0.16) 0%,
+        rgba(252, 249, 242, 0.00) 26%,
+        rgba(245, 235, 220, 0.00) 88%,
+        rgba(245, 235, 220, 0.14) 100%
       );
   }
-  #portrait,
-  .hero-portrait {
-    filter: none;
-  }
   .hero-portrait-seam {
-    height: 6%;
-    background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.65) 100%);
+    height: 4%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(245, 235, 220, 0.30) 100%);
   }
 }
 
@@ -421,12 +529,12 @@ body {
     padding-bottom: max(76px, calc(70px + env(safe-area-inset-bottom, 0px)));
   }
   .mobile-hero-name {
-    font-size: clamp(30px, 8.8vw, 36px);
-    line-height: 0.90;
+    font-size: clamp(28px, 8.8vw, 34px);
+    line-height: 0.92;
   }
   .mobile-hero-portrait {
-    height: clamp(290px, calc(100dvh - 344px), 340px);
-    max-height: calc(100dvh - 332px);
+    height: clamp(265px, calc(100svh - 320px), 350px);
+    max-height: calc(100svh - 300px);
     max-width: none;
   }
   #party {
@@ -436,8 +544,8 @@ body {
 
 @media (min-height: 880px) and (max-width: 850px) {
   .mobile-hero-portrait {
-    height: clamp(490px, calc(100dvh - 380px), 560px);
-    max-height: calc(100dvh - 355px);
+    height: clamp(450px, calc(100svh - 375px), 560px);
+    max-height: calc(100svh - 350px);
   }
 }
 
@@ -473,7 +581,7 @@ body {
   #back,
   .hero-photo-background {
     animation: none !important;
-    opacity: 0.46;
+    opacity: 1;
   }
   #back canvas,
   #portrait,
@@ -495,10 +603,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) and (max-width: 850px) {
-  #back,
-  .hero-photo-background {
-    opacity: 0.72;
-  }
   #portrait.mobile-hero-portrait,
   .mobile-hero-portrait {
     transform: translateX(2.2%) scaleX(-1) !important;

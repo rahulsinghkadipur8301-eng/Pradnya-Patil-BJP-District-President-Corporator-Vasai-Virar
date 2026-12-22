@@ -7,36 +7,24 @@ import {images} from "../data/images";
 import {profileIdentity} from "../data/social";
 import {useAdaptiveQuality} from "../hooks/useAdaptiveQuality";
 import {ensureScrollEngine, gsap} from "../utils/scrollEngine";
-import {HeroSlideBackground} from "./HeroSlideBackground";
+import {HeroRotatingLine} from "./HeroRotatingLine";
 import {SocialIcons} from "./shared/SocialIcons";
+import {HeroTypography3D} from "./three/HeroTypography3D";
 
 export const HeroSection: React.FC = () => {
   const {t, i18n} = useTranslation();
   const lang = (i18n.language as LanguageCode) || "mr";
   const quality = useAdaptiveQuality();
   const heroRef = useRef<HTMLElement | null>(null);
-  const bgParallaxRef = useRef<HTMLDivElement | null>(null);
   const fgRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
-    const bgWrap = bgParallaxRef.current;
     const fg = fgRef.current;
-    if (!hero || !bgWrap || !fg || !quality.enableParallax || quality.reducedMotion) return;
+    if (!hero || !fg || !quality.enableParallax || quality.reducedMotion) return;
 
     ensureScrollEngine();
     const ctx = gsap.context(() => {
-      gsap.to(bgWrap, {
-        y: quality.heroBgParallaxPx,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: quality.scrubValue === false ? false : quality.scrubValue,
-        },
-      });
-
       gsap.to(fg, {
         y: -quality.heroHeadingParallaxPx,
         ease: "none",
@@ -52,7 +40,6 @@ export const HeroSection: React.FC = () => {
     return () => ctx.revert();
   }, [
     quality.enableParallax,
-    quality.heroBgParallaxPx,
     quality.heroHeadingParallaxPx,
     quality.reducedMotion,
     quality.scrubValue,
@@ -70,38 +57,38 @@ export const HeroSection: React.FC = () => {
       aria-label={t("sections.hero.title")}
       className="w-full min-h-[100dvh] pt-[68px] flex items-end"
     >
-      {/* Separate scroll-parallax wrapper so CSS continuous sliding never competes */}
-      <div ref={bgParallaxRef} className="hero-bg-parallax">
-        <HeroSlideBackground />
-      </div>
-
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 items-end gap-4 lg:gap-8 min-h-[calc(100dvh-68px)]">
-        {/* Left: Editorial foreground with coordinated 1.65s non-blocking entry */}
+        {/* Left: Editorial foreground with Three.js 3D typography + permanent designations */}
         <div
           ref={fgRef}
           className="lg:col-span-6 flex flex-col justify-center self-center py-6 lg:py-10"
         >
           <div className="hero-seq-mr flex flex-wrap items-center gap-3">
-            <span className="type-label text-[#856125]">
+            <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1 type-label !text-[11px] text-[#6E4D19]">
+              <span className="h-[1.5px] w-3 rounded-full bg-[#C95013]" aria-hidden="true" />
               {profileIdentity.location[lang]}
             </span>
           </div>
 
-          <h1 className="mt-3 type-hero-name hero-text-halo text-[#0B1F35]">
-            <span className="hero-seq-first block">{t("hero.firstName")}</span>
-            <span className="hero-seq-last block">{t("hero.lastName")}</span>
-          </h1>
+          <div className="mt-2 w-full max-w-[560px]">
+            <HeroTypography3D
+              firstName={t("hero.firstName")}
+              lastName={t("hero.lastName")}
+              marathiName={profileIdentity.name.mr}
+              lang={lang}
+              variant="desktop"
+            />
+          </div>
 
-          <p className="hero-seq-mr hero-text-halo mt-3 font-display-mr text-2xl sm:text-3xl font-bold text-[#0B1F35]">
-            {profileIdentity.name.mr}
-          </p>
-
-          <div id="party" className="hero-seq-role mt-4 flex items-stretch gap-3 pl-0.5">
+          <div
+            id="party"
+            className="hero-seq-role glass-card-strong mt-3 flex items-stretch gap-3 rounded-2xl px-4 py-3.5 max-w-xl"
+          >
             <div
               aria-hidden="true"
-              className="w-[3px] shrink-0 rounded-full bg-[#C95013]"
+              className="w-[3px] shrink-0 rounded-full bg-gradient-to-b from-[#C95013] to-[#B58A45]"
             />
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <p className="text-sm sm:text-lg font-bold text-[#0B1F35]">
                 <strong className="hero-role-accent">
                   {profileIdentity.designation.role[lang]}
@@ -113,7 +100,9 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="hero-seq-cta mt-7 flex flex-wrap items-center gap-3">
+          <HeroRotatingLine className="mt-3 self-start w-fit text-sm sm:text-[14.5px] font-semibold text-[#0B1F35]" />
+
+          <div className="hero-seq-cta mt-5 flex flex-wrap items-center gap-3">
             <Link
               to="/journey"
               className="btn-editorial-primary btn-arrow-slide inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm sm:text-[15px] font-semibold"
@@ -131,13 +120,13 @@ export const HeroSection: React.FC = () => {
             </Link>
           </div>
 
-          <div className="hero-seq-cta mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#B58A45]/30 pt-4">
+          <div className="hero-seq-cta mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#B58A45]/35 pt-4">
             <SocialIcons size="sm" />
 
             <button
               type="button"
               onClick={scrollToAbout}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#0B1F35] hover:text-[#C95013] transition-colors"
+              className="glass-pill inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 text-xs font-semibold tracking-[0.12em] text-[#0B1F35] hover:text-[#C95013] transition-colors"
             >
               <span>{t("hero.scrollIndicator")}</span>
               <ArrowDown className="h-3.5 w-3.5" />

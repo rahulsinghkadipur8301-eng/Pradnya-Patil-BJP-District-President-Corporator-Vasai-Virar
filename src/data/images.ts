@@ -30,13 +30,13 @@ export const images = {
     "/images/pradnya/649197107_4485205585045343_5707573235625393514_n.webp",
 
   heroCutout:
-    "/images/pradnya/Pradnya_Patil_Hero_4K.png",
+    "/images/pradnya/Pradnya_Patil_Hero_4K.webp",
 
   heroCutoutResponsive: {
-    w480: "/images/pradnya/Pradnya_Patil_Hero_480.png",
-    w768: "/images/pradnya/Pradnya_Patil_Hero_768.png",
-    w1024: "/images/pradnya/Pradnya_Patil_Hero_1024.png",
-    w4k: "/images/pradnya/Pradnya_Patil_Hero_4K.png",
+    w480: "/images/pradnya/Pradnya_Patil_Hero_480.webp",
+    w768: "/images/pradnya/Pradnya_Patil_Hero_768.webp",
+    w1024: "/images/pradnya/Pradnya_Patil_Hero_1024.webp",
+    w4k: "/images/pradnya/Pradnya_Patil_Hero_4K.webp",
   },
 
   traditionalPortrait:

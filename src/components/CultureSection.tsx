@@ -17,7 +17,6 @@ export const CultureSection: React.FC = () => {
       theme="champagne"
       desktopLayout="split"
       animationType="editorial"
-      background="linear-gradient(135deg, #FCF9F2 0%, #F5EBDC 58%, #ECE0CC 100%)"
     >
       <div className="space-y-10">
         {/* Decorative Maharashtrian textile hairline divider */}
@@ -28,7 +27,7 @@ export const CultureSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-12">
           {/* Left: Heritage Narrative & Cultural Portrait */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-6">
             <SectionHeading
               number={t("sections.culture.num")}
               category={t("sections.culture.category")}

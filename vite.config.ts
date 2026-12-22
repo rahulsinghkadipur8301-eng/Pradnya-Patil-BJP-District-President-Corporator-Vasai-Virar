@@ -22,7 +22,7 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
           'offline.html',
           'icons/*.png',
-          'images/pradnya/Pradnya_Patil_Hero_480.png',
+          'images/pradnya/Pradnya_Patil_Hero_480.webp',
         ],
         manifest: {
           id: '/',

@@ -8,7 +8,7 @@ import {SocialIcons} from "./shared/SocialIcons";
 
 export const Footer: React.FC = () => {
   const {t, i18n} = useTranslation();
-  const lang = (i18n.language as LanguageCode) || "en";
+  const lang = (i18n.language as LanguageCode) || "mr";
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative z-10 bg-[#071525] text-[#FCF9F2] pt-14 pb-24 lg:pb-12 border-t border-[#B58A45]/35 overflow-hidden">
+    <footer className="relative z-10 glass-footer-dark text-[#FCF9F2] pt-14 pb-24 lg:pb-12 overflow-hidden">
       {/* Subtle architectural Vasai Fort + Coastal horizon line SVG silhouette */}
       <svg
         aria-hidden="true"

@@ -22,7 +22,7 @@ export const Home: React.FC = () => {
   }
 
   return (
-    <main id="main-content" className="relative z-10 bg-[#FCF9F2]">
+    <main id="main-content" className="relative z-10 bg-transparent">
       {/* 01 — Current Slide Cinematic Hero */}
       <HeroSection />
 

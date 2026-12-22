@@ -47,11 +47,29 @@
   animation: saffronPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* Centralized GPU reveal utilities — fallback visible so content is never permanently stuck hidden */
+/* Centralized compositor-only reveal utilities — permanently visible once shown, never stuck hidden */
 .reveal-section {
   opacity: 1;
   transform: none;
-  transition: opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item[data-revealed="false"] {
+  opacity: 0.99;
+  transform: translate3d(0, 14px, 0) scale(0.99);
+}
+
+.reveal-item[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
 }
 
 .cv-section [data-reveal-heading] {
@@ -63,7 +81,6 @@
   transform-origin: left center;
 }
 
-/* Keep section heights deterministic for accurate ScrollTrigger positions */
 .cv-section {
   overflow-x: clip;
 }
@@ -78,36 +95,38 @@
   transform: translate3d(3px, 0, 0);
 }
 .btn-arrow-slide svg {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Primary/Secondary tactile button lifts (max 2-3px) */
 .btn-editorial-primary {
   background-color: var(--imperial-navy);
   color: var(--porcelain-white);
-  box-shadow: 0 10px 24px rgba(11, 31, 53, 0.14);
+  box-shadow: 0 8px 20px rgba(11, 31, 53, 0.14);
   transition:
-    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-editorial-primary:hover {
   background-color: var(--burnt-saffron);
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 14px 28px rgba(11, 31, 53, 0.18);
+  box-shadow: 0 12px 24px rgba(11, 31, 53, 0.18);
 }
 .btn-editorial-primary:active {
   transform: scale(0.98);
 }
 
 .btn-editorial-secondary {
-  background-color: var(--royal-ivory);
+  background: rgba(255, 253, 249, 0.92);
   color: var(--imperial-navy);
-  border: 1px solid rgba(181, 138, 69, 0.45);
+  border: 1px solid rgba(181, 138, 69, 0.48);
+  box-shadow: 0 4px 12px rgba(11, 31, 53, 0.05);
   transition:
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-editorial-secondary:hover {
   border-color: var(--burnt-saffron);

@@ -47,7 +47,7 @@ export const Events: React.FC = () => {
   };
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0]/95 pt-6 lg:pt-24 pb-20">
+    <main className="relative z-10 min-h-screen glass-page-veil pt-6 lg:pt-24 pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-8 space-y-6">
         <Link
           to="/"

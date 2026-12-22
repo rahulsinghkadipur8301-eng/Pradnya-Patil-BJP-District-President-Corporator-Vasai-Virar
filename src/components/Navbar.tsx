@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 pt-safe bg-[#FCF9F2]/96 border-b border-[#B58A45]/25 shadow-[0_4px_20px_rgba(11,31,53,0.05)]">
+    <header className="fixed top-0 left-0 right-0 z-40 pt-safe glass-nav">
       {/* Pure DOM-ref ScrollProgress bar (zero React state updates on scroll) */}
       <ScrollProgress />
 
@@ -95,7 +95,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setSettingsOpen(true)}
             aria-label={t("nav.settings")}
             title={t("nav.settings")}
-            className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl border border-[#B58A45]/35 bg-[#FCF9F2] text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D] transition-colors"
+            className="glass-pill hidden sm:flex h-10 w-10 items-center justify-center rounded-xl text-[#0B1F35] hover:border-[#C95013] hover:text-[#B0430D] transition-colors"
           >
             <SlidersHorizontal className="h-4 w-4" />
           </button>
@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? t("nav.close") : t("nav.menu")}
-            className="flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#B58A45]/35 bg-[#FCF9F2] text-[#0B1F35]"
+            className="glass-pill flex lg:hidden h-10 w-10 items-center justify-center rounded-lg text-[#0B1F35]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -121,7 +121,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#B58A45]/25 bg-[#FCF9F2] px-5 py-5 shadow-xl">
+        <div className="lg:hidden border-t border-[#B58A45]/25 glass-card-strong px-5 py-5">
           <nav aria-label="Tablet drawer navigation" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {navItems.map((item) => {
               const active =

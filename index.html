@@ -1,29 +1,44 @@
 <!doctype html>
-<html lang="mr">
+<html lang="mr" translate="no" class="notranslate">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Pradnya Patil — Vasai–Virar, Maharashtra | Digital Biography</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("pp_language");
+          var lang = saved === "en" || saved === "hi" || saved === "mr" ? saved : "mr";
+          var root = document.documentElement;
+          root.lang = lang;
+          root.setAttribute("translate", "no");
+          root.classList.add("notranslate");
+        } catch (e) {
+          document.documentElement.lang = "mr";
+        }
+      })();
+    </script>
+    <title>प्रज्ञा पाटील — वसई–विरार, महाराष्ट्र | अधिकृत डिजिटल परिचय</title>
     <meta
       name="description"
-      content="Explore the interactive digital biography, public engagements, community outreach, cultural heritage, and office information of Pradnya Patil in Vasai–Virar, Maharashtra."
+      content="प्रज्ञा पाटील — जिल्हाध्यक्ष, भारतीय जनता पार्टी, वसई–विरार आणि नगरसेविका, वसई–विरार शहर महानगरपालिका. सार्वजनिक जीवन, जनसंपर्क, छायाचित्र दालन व जनसंपर्क कार्यालय माहिती."
     />
     <link rel="canonical" href="https://pradnyapatil.concept/" />
 
     <!-- OpenGraph & Twitter Cards -->
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Pradnya Patil" />
-    <meta property="og:title" content="Pradnya Patil — Vasai–Virar, Maharashtra" />
+    <meta property="og:site_name" content="प्रज्ञा पाटील" />
+    <meta property="og:title" content="प्रज्ञा पाटील — वसई–विरार, महाराष्ट्र" />
     <meta
       property="og:description"
-      content="Interactive digital biography, public engagements, community outreach, and office information for Pradnya Patil in Vasai–Virar, Maharashtra."
+      content="वसई–विरार, महाराष्ट्रातील प्रज्ञा पाटील यांचा डिजिटल परिचय, सार्वजनिक उपक्रम, छायाचित्र दालन आणि जनसंपर्क कार्यालय माहिती."
     />
     <meta property="og:image" content="/images/pradnya/649197107_4485205585045343_5707573235625393514_n.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pradnya Patil — Vasai–Virar, Maharashtra" />
+    <meta name="twitter:title" content="प्रज्ञा पाटील — वसई–विरार, महाराष्ट्र" />
     <meta
       name="twitter:description"
-      content="Interactive digital biography, public engagements, and office information for Pradnya Patil in Vasai–Virar, Maharashtra."
+      content="वसई–विरार, महाराष्ट्रातील प्रज्ञा पाटील यांचा डिजिटल परिचय, सार्वजनिक उपक्रम आणि जनसंपर्क कार्यालय माहिती."
     />
     <meta name="twitter:image" content="/images/pradnya/649197107_4485205585045343_5707573235625393514_n.webp" />
 
@@ -37,8 +52,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Preload Hero Portrait -->
-    <link rel="preload" as="image" href="/images/pradnya/Pradnya_Patil_Hero_1024.png" />
+    <!-- Preload Responsive WebP Hero Portrait -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/pradnya/Pradnya_Patil_Hero_768.webp"
+      imagesrcset="/images/pradnya/Pradnya_Patil_Hero_480.webp 480w, /images/pradnya/Pradnya_Patil_Hero_768.webp 768w, /images/pradnya/Pradnya_Patil_Hero_1024.webp 1024w"
+      imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 520px, 640px"
+    />
 
     <!-- Typography: Playfair Display (bold luxury serif), Manrope, Noto Serif Devanagari, Mukta, Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

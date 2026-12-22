@@ -17,14 +17,14 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({children}) => {
   return (
     <div
       data-shell="mobile"
-      className="relative min-h-dvh flex flex-col bg-[#FCF9F2] text-[#263443] pb-[calc(86px+env(safe-area-inset-bottom,0px))]"
+      className="relative min-h-dvh flex flex-col bg-transparent text-[#263443] pb-[calc(86px+env(safe-area-inset-bottom,0px))]"
     >
       <MobileTopBar />
 
       <div className="flex-1">{children}</div>
 
-      {/* Lightweight Mobile App Footer Strip */}
-      <footer className="mx-4 mt-8 mb-4 rounded-2xl border border-[#B58A45]/25 bg-[#F5EBDC] p-4 text-xs text-[#526174] space-y-2">
+      {/* Lightweight Mobile App Glass Footer Strip */}
+      <footer className="glass-card mx-4 mt-8 mb-4 rounded-2xl p-4 text-xs text-[#526174] space-y-2">
         <p className="font-bold text-[#0B1F35]">
           {brandLabel} · {t("conceptBanner")}
         </p>

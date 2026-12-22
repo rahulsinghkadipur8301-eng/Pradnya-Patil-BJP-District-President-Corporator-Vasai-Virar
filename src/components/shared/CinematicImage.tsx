@@ -1,7 +1,7 @@
 import {ImageOff, Maximize2} from "lucide-react";
-import React, {useEffect, useRef, useState} from "react";
+import React, {useRef, useState} from "react";
 import {useAdaptiveQuality} from "../../hooks/useAdaptiveQuality";
-import {ensureScrollEngine, gsap} from "../../utils/scrollEngine";
+import {useOnceReveal} from "../../hooks/useOnceReveal";
 
 export interface CinematicImageProps {
   src: string;
@@ -29,9 +29,8 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
   alt,
   placeholder,
   aspectRatio = "4 / 3",
-  focalPoint = "50% 35%",
+  focalPoint = "50% 30%",
   loadingPriority = "lazy",
-  revealDirection = "up",
   parallaxIntensity = 0.04,
   roundedCorners = "rounded-[18px]",
   enableHover = true,
@@ -43,83 +42,13 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
   imgClassName = "",
   transparentFrame = false,
 }) => {
-  const containerRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
   const quality = useAdaptiveQuality();
   const isHero = loadingPriority === "hero";
+  const {ref: revealRef, revealed} = useOnceReveal<HTMLElement>();
 
   const [loaded, setLoaded] = useState(isHero);
   const [failed, setFailed] = useState(false);
-
-  // Scroll-synchronised reveal (opacity 0.15->1, scale 1.035->1, y 20->0) via unified GSAP ScrollTrigger
-  useEffect(() => {
-    const figure = containerRef.current;
-    const img = imgRef.current;
-    if (!figure || !img || isHero || quality.reducedMotion || quality.level === "low") return;
-
-    ensureScrollEngine();
-    const yOffset =
-      revealDirection === "down"
-        ? -Math.round(quality.imageShiftPx * 0.7)
-        : revealDirection === "up"
-          ? quality.imageShiftPx
-          : Math.round(quality.imageShiftPx * 0.5);
-    const xOffset =
-      quality.enableDirectionalMasks && revealDirection === "left"
-        ? -14
-        : quality.enableDirectionalMasks && revealDirection === "right"
-          ? 14
-          : 0;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        figure,
-        {
-          opacity: 0.15,
-          y: yOffset,
-          x: xOffset,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          x: 0,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: figure,
-            start: "top 94%",
-            end: "top 58%",
-            scrub: quality.isMobile ? 0.25 : 0.4,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        img,
-        {scale: 1.035},
-        {
-          scale: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: figure,
-            start: "top 94%",
-            end: "top 58%",
-            scrub: quality.isMobile ? 0.25 : 0.4,
-          },
-        }
-      );
-    }, figure);
-
-    return () => ctx.revert();
-  }, [
-    isHero,
-    quality.enableDirectionalMasks,
-    quality.imageShiftPx,
-    quality.isMobile,
-    quality.level,
-    quality.reducedMotion,
-    revealDirection,
-  ]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = frameRef.current;
@@ -140,11 +69,12 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
 
   return (
     <figure
-      ref={containerRef}
+      ref={revealRef}
       data-reveal-frame
+      data-revealed={isHero || revealed ? "true" : "false"}
       data-parallax={parallaxIntensity}
       style={maxNaturalWidth ? {maxWidth: `${maxNaturalWidth}px`} : undefined}
-      className={`group relative w-full ${className}`}
+      className={`group relative w-full ${isHero ? "" : "reveal-item"} ${className}`}
     >
       <div
         ref={frameRef}
@@ -152,12 +82,12 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
         onPointerLeave={handlePointerLeave}
         style={{
           aspectRatio: transparentFrame ? undefined : aspectRatio,
-          transition: "transform 480ms cubic-bezier(0.16, 1, 0.3, 1)",
+          transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
         className={`relative overflow-hidden ${roundedCorners} ${
           transparentFrame
             ? "bg-transparent"
-            : "bg-[#F5EBDC] border border-[#B58A45]/30 shadow-[0_14px_34px_rgba(11,31,53,0.08)]"
+            : "bg-[#F5EBDC] border border-[#B58A45]/35 shadow-[0_10px_28px_rgba(11,31,53,0.09)]"
         }`}
       >
         {!transparentFrame && !loaded && !failed && (
@@ -179,7 +109,6 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
           </div>
         ) : (
           <img
-            ref={imgRef}
             src={src}
             alt={alt}
             loading={isHero || loadingPriority === "eager" ? "eager" : "lazy"}
@@ -187,10 +116,13 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
             referrerPolicy="no-referrer"
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
+            onClick={enableLightbox && onOpenLightbox ? onOpenLightbox : undefined}
             style={{
               objectPosition: focalPoint,
             }}
-            className={`h-full w-full object-cover transition-transform duration-500 ${
+            className={`h-full w-full object-cover opacity-100 transition-transform duration-500 ${
+              enableLightbox && onOpenLightbox ? "cursor-pointer" : ""
+            } ${
               enableHover && !quality.reducedMotion ? "lg:group-hover:scale-[1.03]" : ""
             } ${imgClassName}`}
           />
@@ -200,8 +132,8 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
           <button
             type="button"
             onClick={onOpenLightbox}
-            aria-label={`Open full view: ${alt}`}
-            className="absolute bottom-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1F35]/90 text-[#FCF9F2] opacity-90 shadow-md transition-all duration-200 hover:bg-[#C95013] hover:scale-105 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100"
+            aria-label={alt}
+            className="absolute bottom-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1F35]/90 text-[#FCF9F2] opacity-95 shadow-md transition-all duration-200 hover:bg-[#C95013] hover:scale-105 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100"
           >
             <Maximize2 className="h-4 w-4" />
           </button>

@@ -17,15 +17,17 @@ import {useAppStore} from "../store/appStore";
 const HeroSlideBackgroundInner: React.FC = () => {
   const canvas = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
+  const animationsEnabled = useAppStore((s) => s.animationsEnabled);
+  const visualQuality = useAppStore((s) => s.visualQuality);
   const modalOpen = useAppStore((s) => !!s.lightboxPhotoId || s.settingsOpen || s.mobileMenuOpen);
 
   // Keep latest pause signals in refs so changing them toggles class without re-rasterizing strips
-  const pausedRef = useRef(reducedMotion);
+  const pausedRef = useRef(reducedMotion || !animationsEnabled || visualQuality === "lite");
   const modalOpenRef = useRef(modalOpen);
   const visibleRef = useRef(true);
 
   useEffect(() => {
-    pausedRef.current = reducedMotion;
+    pausedRef.current = reducedMotion || !animationsEnabled || visualQuality === "lite";
     modalOpenRef.current = modalOpen;
     const container = canvas.current;
     if (container) {
@@ -34,14 +36,15 @@ const HeroSlideBackgroundInner: React.FC = () => {
         !visibleRef.current || document.hidden || pausedRef.current || modalOpenRef.current
       );
     }
-  }, [reducedMotion, modalOpen]);
+  }, [reducedMotion, animationsEnabled, visualQuality, modalOpen]);
 
   useEffect(() => {
     const container = canvas.current;
     if (!container) return;
 
     const page = 0;
-    let lastSize = "";
+    let lastW = 0;
+    let lastH = 0;
     let ready = false;
     let disposed = false;
 
@@ -70,9 +73,10 @@ const HeroSlideBackgroundInner: React.FC = () => {
 
       const width = host.clientWidth;
       const height = host.clientHeight;
-      const key = `${width}x${height}`;
-      if (key === lastSize) return;
-      lastSize = key;
+      // Ignore tiny mobile URL-bar height jitter (< 8px) to avoid expensive re-rasterization
+      if (width === lastW && Math.abs(height - lastH) < 8) return;
+      lastW = width;
+      lastH = height;
 
       const mobile = width < 800;
       const widths = mobile ? [24, 27, 21, 28] : [18, 23, 17, 22, 20];
@@ -92,7 +96,7 @@ const HeroSlideBackgroundInner: React.FC = () => {
           ];
 
       const dpr = window.devicePixelRatio || 1;
-      const scale = Math.min(1.4, dpr, 1900 / width, 1750 / height);
+      const scale = Math.min(mobile ? 1.15 : 1.25, dpr, 1600 / width, 1500 / height);
       let cursor = 0;
       const times = Array.from(host.children, (el) => el.getAnimations?.()[0]?.currentTime ?? null);
 
@@ -162,15 +166,25 @@ const HeroSlideBackgroundInner: React.FC = () => {
       .filter((im) => !!im.src)
       .map((im) => (typeof im.decode === "function" ? im.decode() : Promise.resolve()));
 
+    const fallbackTimer = window.setTimeout(() => {
+      if (disposed || ready) return;
+      ready = true;
+      resize();
+      run();
+    }, 350);
+
     void Promise.allSettled(decodePromises).then(() => {
       if (disposed) return;
+      window.clearTimeout(fallbackTimer);
       ready = true;
+      lastW = 0; // force crisp full redraw once all images finish decoding
       resize();
       run();
     });
 
     return () => {
       disposed = true;
+      window.clearTimeout(fallbackTimer);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", run);

@@ -18,7 +18,7 @@ export const Journey: React.FC = () => {
 
   if (!isMobile) {
     return (
-      <main className="relative z-10 min-h-screen bg-[#F5F0E7]/95 pt-20 pb-20">
+      <main className="relative z-10 min-h-screen glass-page-veil pt-20 pb-20">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 pt-6">
           <Link
             to="/"
@@ -34,7 +34,7 @@ export const Journey: React.FC = () => {
   }
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#FAF7F0] px-4 pt-5 pb-12 space-y-6">
+    <main className="relative z-10 min-h-screen glass-page-veil px-4 pt-5 pb-12 space-y-6">
       <header className="space-y-1">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B89455]">
           {t("sections.journey.category")}

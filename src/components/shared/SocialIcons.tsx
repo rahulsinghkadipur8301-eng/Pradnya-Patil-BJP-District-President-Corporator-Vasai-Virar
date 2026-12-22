@@ -14,8 +14,8 @@ export const SocialIcons: React.FC<SocialIconsProps> = ({
 }) => {
   const dim = size === "sm" ? "h-10 w-10" : "h-11 w-11";
   const baseClass = dark
-    ? "border-[#B58A45]/45 text-[#FCF9F2] hover:border-[#C95013] hover:bg-[#C95013] hover:text-white"
-    : "border-[#0B1F35]/25 text-[#0B1F35] hover:border-[#C95013] hover:bg-[#C95013] hover:text-white";
+    ? "border-[#B58A45]/45 bg-[#0B1F35]/45 text-[#FCF9F2] hover:border-[#C95013] hover:bg-[#C95013] hover:text-white"
+    : "glass-pill text-[#0B1F35] hover:border-[#C95013] hover:bg-[#C95013] hover:text-white";
 
   return (
     <div className="flex items-center gap-3">

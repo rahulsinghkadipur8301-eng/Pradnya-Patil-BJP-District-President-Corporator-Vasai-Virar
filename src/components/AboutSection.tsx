@@ -39,8 +39,8 @@ export const AboutSection: React.FC = () => {
           />
         </div>
 
-        {/* Right 48%: Editorial Biography revealed from right */}
-        <div className="lg:col-span-6 space-y-6">
+        {/* Right 48%: Editorial Biography inside frosted glass card */}
+        <div className="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
           <SectionHeading
             number={t("sections.about.num")}
             category={t("sections.about.category")}
