@@ -1,14 +1,57 @@
 import {RefreshCw} from "lucide-react";
-import React from "react";
+import React, {useEffect, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {useRegisterSW} from "virtual:pwa-register/react";
 
+const UPDATE_CHECK_INTERVAL_MS = 10 * 60 * 1000;
+
 export const UpdateNotification: React.FC = () => {
   const {t} = useTranslation();
+  const reloadingRef = useRef(false);
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    onRegisteredSW(_swUrl, registration) {
+      if (!registration) return;
+
+      const checkUpdate = () => {
+        if (navigator.onLine) {
+          void registration.update().catch(() => undefined);
+        }
+      };
+
+      checkUpdate();
+      const intervalId = window.setInterval(checkUpdate, UPDATE_CHECK_INTERVAL_MS);
+      const onVisibilityChange = () => {
+        if (document.visibilityState === "visible") checkUpdate();
+      };
+      document.addEventListener("visibilitychange", onVisibilityChange);
+
+      // Keep listeners scoped without leaking across re-registrations
+      const cleanup = () => {
+        window.clearInterval(intervalId);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      };
+      window.addEventListener("beforeunload", cleanup, {once: true});
+    },
+  });
+
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+
+    const onControllerChange = () => {
+      if (!hadController || reloadingRef.current) return;
+      reloadingRef.current = true;
+      window.location.reload();
+    };
+
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    return () => {
+      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+    };
+  }, []);
 
   if (!needRefresh) return null;
 
