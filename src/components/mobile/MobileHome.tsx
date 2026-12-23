@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import type {LanguageCode} from "../../data/biography";
 import {images} from "../../data/images";
-import {profileIdentity} from "../../data/social";
+import {profileIdentity, socialLinks} from "../../data/social";
 import {useAdaptiveQuality} from "../../hooks/useAdaptiveQuality";
 import {ensureScrollEngine, gsap} from "../../utils/scrollEngine";
 import {AboutSection} from "../AboutSection";
@@ -217,6 +217,72 @@ export const MobileHome: React.FC = () => {
             className="hero-portrait mobile-hero-portrait h-auto w-auto max-w-none select-none"
           />
           <div className="hero-portrait-seam" aria-hidden="true" />
+        </div>
+
+        {/* Official social media handles bar seated neatly in the space below the hero portrait */}
+        <div
+          data-mobile-hero-socials
+          className="relative z-20 mt-6 flex w-full items-center justify-center"
+        >
+          <div className="grid w-full max-w-[366px] grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-[#B58A45]/45 bg-[#FCF9F2]/94 px-1.5 py-1.5 shadow-[0_8px_24px_rgba(11,31,53,0.12)]">
+            <a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram (${socialLinks.instagramHandle})`}
+              className="flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl px-2 py-1.5 text-left transition-colors duration-200 hover:bg-[#C95013]/10 active:scale-[0.98]"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B58A45]/45 bg-white text-[#C95013] shadow-[0_2px_6px_rgba(11,31,53,0.06)]">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-none stroke-current"
+                  strokeWidth="1.9"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span className="flex min-w-0 flex-col leading-tight">
+                <span className="text-[10px] font-semibold tracking-[0.02em] text-[#856125]">
+                  {t("sections.social.switchInstagram")}
+                </span>
+                <span className="truncate text-[11px] font-bold text-[#0B1F35] min-[375px]:text-[12px]">
+                  {socialLinks.instagramHandle}
+                </span>
+              </span>
+            </a>
+
+            <span className="mx-1 h-8 w-px bg-[#C5A059]/45" aria-hidden="true" />
+
+            <a
+              href={socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Facebook (${socialLinks.facebookLabel})`}
+              className="flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl px-2 py-1.5 text-left transition-colors duration-200 hover:bg-[#0B1F35]/8 active:scale-[0.98]"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B58A45]/45 bg-white text-[#0B1F35] shadow-[0_2px_6px_rgba(11,31,53,0.06)]">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-none stroke-current"
+                  strokeWidth="1.9"
+                  aria-hidden="true"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </span>
+              <span className="flex min-w-0 flex-col leading-tight">
+                <span className="text-[10px] font-semibold tracking-[0.02em] text-[#856125]">
+                  {t("sections.social.switchFacebook")}
+                </span>
+                <span className="truncate text-[11px] font-bold text-[#0B1F35] min-[375px]:text-[12px]">
+                  {socialLinks.facebookLabel}
+                </span>
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 

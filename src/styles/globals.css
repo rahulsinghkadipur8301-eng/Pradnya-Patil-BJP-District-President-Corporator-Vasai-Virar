@@ -469,7 +469,7 @@ body {
   .mobile-hero-section {
     min-height: calc(100svh - 60px);
     padding-top: 12px;
-    padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom, 0px)));
+    padding-bottom: max(22px, calc(18px + env(safe-area-inset-bottom, 0px)));
   }
   .mobile-hero-name {
     font-size: clamp(32px, 10vw, 42px);
@@ -528,7 +528,7 @@ body {
 @media (max-height: 700px) and (max-width: 850px) {
   .mobile-hero-section {
     padding-top: 6px;
-    padding-bottom: max(76px, calc(70px + env(safe-area-inset-bottom, 0px)));
+    padding-bottom: max(20px, calc(16px + env(safe-area-inset-bottom, 0px)));
   }
   .mobile-hero-name {
     font-size: clamp(28px, 8.8vw, 34px);
